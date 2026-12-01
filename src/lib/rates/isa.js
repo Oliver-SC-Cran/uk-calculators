@@ -34,24 +34,48 @@ export const ISA = forTaxYear(ISA_RATES)
 // Not a rate, so not kept by tax year: the cut to the cash ISA limit that was
 // announced at Budget 2025 and scrapped at Budget 2026, for the guide that
 // explains what happened. The limit stays at the overall allowance for
-// everyone. The government says it will lay regulations to do this in
-// November 2026. Budget 2026 did not say what happens to the other rules that
-// were to start with the cut (the charge on cash interest below, no transfers
-// into cash ISAs and the money market fund limit): re-check when the
-// regulations are published.
+// everyone. The cut and the three rules planned with it (no transfers into
+// cash ISAs from a stocks and shares or innovative finance ISA under 65, the
+// money market fund rule, and the charge on interest from cash in a stocks and
+// shares or innovative finance ISA, at the savings basic rate) were all in the
+// Individual Savings Account (Amendment) (No. 2) Regulations 2026. The
+// Individual Savings Account (Amendment and Revocation) Regulations 2026
+// revoke them in full (regulation 12). The rest of those new regulations is
+// about how ISA providers report to HMRC, and brings in none of the four.
+// HMRC's impact note on them was not on gov.uk on 1 December 2026.
 // Sources: https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar (paragraph 2.5)
 //          https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html
 //          https://www.gov.uk/government/publications/reduction-in-the-cash-individual-savings-account-isa-limit
+//          https://www.legislation.gov.uk/uksi/2026/1018/made (regulations 6, 9, 13 and 15)
+//          https://www.legislation.gov.uk/uksi/2026/1218/made
 export const CASH_ISA_CUT_SCRAPPED = {
-  checkedOn: '29 October 2026',
+  checkedOn: '1 December 2026',
   announced: 'November 2025', // at the Autumn Budget 2025
-  regulationsLaid: '14 September 2026', // the regulations for the cut
+  // The regulations for the cut.
+  regulations: {
+    name: 'Individual Savings Account (Amendment) (No. 2) Regulations 2026',
+    number: 'SI 2026/1018',
+    url: 'https://www.legislation.gov.uk/uksi/2026/1018/made',
+    made: '10 September 2026',
+    laid: '14 September 2026',
+  },
   wouldHaveStarted: '6 April 2027',
   plannedCashLimit: 12000, // for people under the age below
   plannedFullAllowanceAge: 65, // from the tax year you turn this age
-  plannedCashInterestChargeRate: 0.22, // on cash in a stocks and shares ISA
+  // HMRC's note gave 22%: the regulations set it at the savings basic rate,
+  // which was to be 22% from 6 April 2027 when they were made.
+  plannedCashInterestChargeRate: 0.22,
   scrapped: '28 October 2026', // at Budget 2026
-  newRegulationsDue: 'November 2026',
+  newRegulationsDue: 'November 2026', // what the government said at Budget 2026
+  // The regulations that revoke them.
+  revocation: {
+    name: 'Individual Savings Account (Amendment and Revocation) Regulations 2026',
+    number: 'SI 2026/1218',
+    url: 'https://www.legislation.gov.uk/uksi/2026/1218/made',
+    made: '18 November 2026',
+    laid: '19 November 2026',
+    inForce: '6 April 2027',
+  },
 }
 
 // Not a rate, so not kept by tax year: the Help to Buy ISA, which closed to new

@@ -8,7 +8,7 @@ import { TAX_BANDS_AFTER_RISE } from '../../lib/overpayOrSave'
 import Source from '../../components/Source'
 
 // Change this by hand whenever the wording or the figures in this guide change.
-const LAST_UPDATED = '2026-10-29'
+const LAST_UPDATED = '2026-12-01'
 
 export default function CashIsaChanges() {
   const { overallAllowance, minAge, lisaOverCapChargeRate, lisaPropertyCap } = ISA
@@ -17,6 +17,7 @@ export default function CashIsaChanges() {
   const fullAge = plan.plannedFullAllowanceAge
   const nextYear = SELF_EMPLOYED.nextTaxYear
   const firstTimeBuyerIsaFrom = LIFETIME_ISA_REFORM.firstTimeBuyerIsa.from
+  const { regulations, revocation } = plan
 
   return (
     <GuidePage
@@ -49,9 +50,12 @@ export default function CashIsaChanges() {
         </li>
       </ul>
       <p>
-        The regulations for the cut had already been laid before Parliament on{' '}
-        {plan.regulationsLaid}. The government says it will lay new regulations in{' '}
-        {plan.newRegulationsDue} to keep the limit at {gbp(overallAllowance)}.
+        The regulations for the cut ({regulations.number}) had already been laid before Parliament
+        on {regulations.laid}. At Budget 2026 the government said it would lay new regulations in{' '}
+        {plan.newRegulationsDue} to keep the limit at {gbp(overallAllowance)}. They are the{' '}
+        <Source href={revocation.url}>{revocation.name}</Source> ({revocation.number}), made on{' '}
+        {revocation.made} and laid before the House of Commons on {revocation.laid}. They come into
+        force on {revocation.inForce} and revoke the regulations for the cut in full.
       </p>
 
       <h2>What had been planned</h2>
@@ -89,13 +93,28 @@ export default function CashIsaChanges() {
 
       <h2>What happens to the other planned rules</h2>
       <p>
-        When this guide was updated on {plan.checkedOn}, the Budget 2026 documents did not say
-        whether those three rules will still start on {plan.wouldHaveStarted}. They were written to
-        protect the {gbp(cutTo)} limit, which is no longer happening. HM Treasury's response on the
-        new First Time Buyer ISA says that, because the cash limit is staying at{' '}
-        {gbp(overallAllowance)}, the rules no longer need to apply to that account. It does not say
-        what happens for other ISAs. This guide will be updated when the new regulations are
-        published.
+        They go too. All three were in the same regulations as the cut,{' '}
+        <Source href={regulations.url}>{regulations.number}</Source>, and {revocation.number}{' '}
+        revokes those regulations in full. So none of the four changes starts on{' '}
+        {plan.wouldHaveStarted}:
+      </p>
+      <ul>
+        <li>the cash limit stays at {gbp(overallAllowance)}, the whole allowance</li>
+        <li>
+          the age limit on transfers into a cash ISA from a stocks and shares or innovative finance
+          ISA does not start
+        </li>
+        <li>
+          the charge on interest from cash held in a stocks and shares or innovative finance ISA
+          does not start
+        </li>
+        <li>the rule on money market funds in a stocks and shares ISA does not start</li>
+      </ul>
+      <p>
+        The rest of {revocation.number} changes how ISA providers report to HMRC, from the 2028 to
+        2029 tax year. It does not bring in any of the four rules in another form. It says an impact
+        note explaining it will be published on gov.uk. I could not find one there on{' '}
+        {plan.checkedOn}.
       </p>
 
       <h2>What it means for you</h2>
@@ -108,8 +127,9 @@ export default function CashIsaChanges() {
       <h3>You moved money into investments because of the planned limit</h3>
       <p>
         You do not have to do anything. gov.uk says you can transfer an ISA to a different type of
-        ISA, and that is still true in {TAX_YEAR}. The planned ban on transfers into cash from{' '}
-        {plan.wouldHaveStarted} is one of the rules whose future is not yet confirmed.
+        ISA, and that is still true in {TAX_YEAR}. The planned limit on transfers into cash from{' '}
+        {plan.wouldHaveStarted} was revoked with the cut, so the rules on moving money into a cash
+        ISA stay as they are now.
       </p>
       <h3>You are saving for your first home</h3>
       <p>
@@ -123,11 +143,17 @@ export default function CashIsaChanges() {
       <h2>Where things stand</h2>
       <ul>
         <li>{plan.announced}: the cut is announced at the Autumn Budget.</li>
-        <li>{plan.regulationsLaid}: the regulations for the cut are laid before Parliament.</li>
+        <li>
+          {regulations.laid}: the regulations for the cut ({regulations.number}) are laid before
+          Parliament.
+        </li>
         <li>
           {plan.scrapped}: Budget 2026 scraps the cut. The limit stays at {gbp(overallAllowance)}.
         </li>
-        <li>{plan.newRegulationsDue}: new regulations are due to keep the limit as it is.</li>
+        <li>
+          {revocation.laid}: new regulations ({revocation.number}), made on {revocation.made}, are
+          laid. From {revocation.inForce} they revoke the cut and the three rules planned with it.
+        </li>
       </ul>
 
       <h2>Common questions</h2>
@@ -161,7 +187,7 @@ export default function CashIsaChanges() {
 
       <h2>Where this comes from</h2>
       <p>
-        All from gov.uk: the{' '}
+        From gov.uk and legislation.gov.uk, checked on {plan.checkedOn}: the{' '}
         <Source href="https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html">
           Budget 2026 document
         </Source>
@@ -181,11 +207,14 @@ export default function CashIsaChanges() {
         <Source href="https://www.gov.uk/government/publications/reduction-in-the-cash-individual-savings-account-isa-limit">
           note on the planned reduction in the cash ISA limit
         </Source>{' '}
-        and the pages on{' '}
+        (published on 17 September 2026, before Budget 2026, and still describing the cut as going
+        ahead), the pages on{' '}
         <Source href="https://www.gov.uk/individual-savings-accounts">
           Individual Savings Accounts
         </Source>
-        .
+        , and the regulations for the cut (
+        <Source href={regulations.url}>{regulations.number}</Source>) and the ones that revoke them
+        (<Source href={revocation.url}>{revocation.number}</Source>).
       </p>
     </GuidePage>
   )

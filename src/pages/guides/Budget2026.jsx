@@ -203,8 +203,13 @@ export default function Budget2026() {
       <p>
         The cut to {gbp(CASH_ISA_CUT_SCRAPPED.plannedCashLimit)} a year for cash ISAs, planned for{' '}
         {CASH_ISA_CUT_SCRAPPED.wouldHaveStarted}, is scrapped. You can still put the whole{' '}
-        {gbp(overallAllowance)} allowance in cash. The government says it will lay regulations in{' '}
-        {CASH_ISA_CUT_SCRAPPED.newRegulationsDue} to keep the limit. It will also work with the
+        {gbp(overallAllowance)} allowance in cash. Regulations made on{' '}
+        {CASH_ISA_CUT_SCRAPPED.revocation.made} (
+        <Source href={CASH_ISA_CUT_SCRAPPED.revocation.url}>
+          {CASH_ISA_CUT_SCRAPPED.revocation.number}
+        </Source>
+        ) revoke the cut, and the other rules planned with it, from{' '}
+        {CASH_ISA_CUT_SCRAPPED.revocation.inForce}. The government will also work with the
         investment industry on a new incentive for people paying into a stocks and shares ISA for
         the first time, but has not said what it will be or when. Our guide to the{' '}
         <Link to="/guides/cash-isa-changes-april-2027">cash ISA limit</Link> has more, and the{' '}

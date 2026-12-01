@@ -188,7 +188,7 @@ export const routes = [
   {
     path: '/guides/cash-isa-changes-april-2027',
     guide: 'Cash ISA limit cut scrapped: what happens in April 2027',
-    summary: `The planned ${pounds(CASH_ISA_CUT_SCRAPPED.plannedCashLimit)} cash limit was dropped at Budget 2026, so you can still put all ${pounds(ISA.overallAllowance)} in cash. What had been planned, and what is still to be confirmed.`,
+    summary: `The planned ${pounds(CASH_ISA_CUT_SCRAPPED.plannedCashLimit)} cash limit was dropped at Budget 2026, so you can still put all ${pounds(ISA.overallAllowance)} in cash. What had been planned, and the regulations that revoke it.`,
     title: 'Cash ISA limit cut scrapped: what happens in April 2027',
     description: `Budget 2026 scrapped the planned ${pounds(CASH_ISA_CUT_SCRAPPED.plannedCashLimit)} cash ISA limit. From April 2027 the limit stays ${pounds(ISA.overallAllowance)} and you can still save it all in cash.`,
   },
