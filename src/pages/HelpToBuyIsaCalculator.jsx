@@ -70,7 +70,7 @@ export default function HelpToBuyIsaCalculator() {
       amount: numberInput('200', {
         label: 'What you pay in each month',
         name: 'what you pay in each month',
-        min: 0,
+        ...MONEY,
         max: monthlyLimit,
       }),
       rate: numberInput('3', {

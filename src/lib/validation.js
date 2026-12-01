@@ -15,10 +15,12 @@ export const MAX_MONEY = 1_000_000_000
 
 /**
  * "Enter a number between 0 and 100." or "Enter a whole number that is 0 or
- * more." An amount of money gets "Enter an amount between £0 and £1 billion."
+ * more." An amount of money gets "Enter an amount between £0 and £1 billion.", or
+ * names its own lower limit: "Enter an amount between £0 and £200."
  */
-function rangeMessage({ min, max, whole }) {
+function rangeMessage({ min, max, whole, money }) {
   if (max === MAX_MONEY) return `Enter an amount between £${plain(min)} and £1 billion.`
+  if (money) return `Enter an amount between £${plain(min)} and £${plain(max)}.`
   const kind = whole ? 'a whole number' : 'a number'
   if (Number.isFinite(max)) return `Enter ${kind} between ${plain(min)} and ${plain(max)}.`
   return `Enter ${kind} that is ${plain(min)} or more.`
@@ -35,7 +37,14 @@ function rangeMessage({ min, max, whole }) {
  */
 export function parseNumber(
   text,
-  { name = 'a number', min = 0, max = Infinity, optional = false, whole = false } = {},
+  {
+    name = 'a number',
+    min = 0,
+    max = Infinity,
+    optional = false,
+    whole = false,
+    money = false,
+  } = {},
 ) {
   const typed = String(text ?? '').trim()
   if (typed === '') {
@@ -51,7 +60,9 @@ export function parseNumber(
 
   const usable =
     Number.isFinite(value) && value >= min && value <= max && (!whole || Number.isInteger(value))
-  return usable ? { value, error: null } : { value: 0, error: rangeMessage({ min, max, whole }) }
+  return usable
+    ? { value, error: null }
+    : { value: 0, error: rangeMessage({ min, max, whole, money }) }
 }
 
 // The oldest age any field accepts. It is only there to catch typing mistakes.
@@ -60,8 +71,12 @@ export const MAX_AGE = 120
 
 // Rules for the kinds of number the calculators ask for, to spread into a
 // field's rules beside its label: { label: 'Your age', ...WHOLE_YEARS }.
-/** An amount in pounds and pence, from £0 to £1 billion (MAX_MONEY). */
-export const MONEY = { min: 0, max: MAX_MONEY }
+/**
+ * An amount in pounds and pence, from £0 to £1 billion (MAX_MONEY). A field
+ * with a lower limit of its own spreads MONEY and sets max, and its message
+ * names that limit: "Enter an amount between £0 and £200."
+ */
+export const MONEY = { min: 0, max: MAX_MONEY, money: true }
 /** A percentage from 0 to 100. A trailing % is allowed. */
 export const PERCENTAGE = { min: 0, max: 100 }
 /** An age, or full years of service, in whole years. */

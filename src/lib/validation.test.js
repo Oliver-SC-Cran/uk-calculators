@@ -119,6 +119,15 @@ test('rule sets: money, percentages and whole years [own working]', () => {
   assert.equal(parseNumber('999,999,999,999', { name: 'x', ...MONEY }).error, money)
   assert.equal(parseNumber('999999999999', { name: 'x', ...MONEY }).value, 0)
   assert.equal(parseNumber('abc', { name: 'x', ...MONEY }).error, money)
+  // An amount with a lower limit of its own names it, such as £200 a month.
+  const upTo200 = { name: 'x', ...MONEY, max: 200 }
+  assert.equal(parseNumber('200', upTo200).value, 200)
+  assert.equal(parseNumber('200.01', upTo200).error, 'Enter an amount between £0 and £200.')
+  assert.equal(parseNumber('-1', upTo200).error, 'Enter an amount between £0 and £200.')
+  assert.equal(
+    parseNumber('1,500.5', { name: 'x', ...MONEY, max: 1500.25 }).error,
+    'Enter an amount between £0 and £1,500.25.',
+  )
   // A field with a lower limit of its own names it.
   assert.equal(
     parseNumber('0', { name: 'x', ...MONEY, min: 1 }).error,

@@ -9,7 +9,7 @@ import { TAX_YEAR } from '../../lib/rates/taxYear'
 import TableScroll from '../../components/TableScroll'
 
 // Change this by hand whenever the wording or the figures in this guide change.
-const LAST_UPDATED = '2026-10-30'
+const LAST_UPDATED = '2026-12-01'
 
 const RESPONSE =
   'https://assets.publishing.service.gov.uk/media/6ae0cc8216428df53760625c/First_Time_Buyer_ISA_Consultation_-_Government_Response.pdf'
@@ -98,7 +98,9 @@ export default function FirstTimeBuyerIsa() {
         <li>
           You cannot move a Lifetime ISA into it. You can move in up to {gbp(ftb.yearlyLimit)} a
           year from other ISAs, and a whole Help to Buy ISA outside that limit until{' '}
-          {ftb.helpToBuyTransfersUntil}, when they are due to close.
+          {ftb.helpToBuyTransfersUntil}, when they are due to close. The{' '}
+          <Link to="/help-to-buy-isa-calculator">Help to Buy ISA calculator</Link> works out a Help
+          to Buy ISA bonus and its deadlines.
         </li>
       </ul>
 

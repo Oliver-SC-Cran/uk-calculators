@@ -168,6 +168,13 @@ test('/help-to-buy-isa-calculator [own working] shows the bonus the calculation 
   // gov.uk's example: £4,000 of savings gets £1,000, £5,000 in all.
   assert.ok(html.includes('£1,000.00'), 'no £1,000.00 bonus')
   assert.ok(html.includes('£5,000.00'), 'no £5,000.00 total')
+  // More than £200 a month is not allowed, with the message every money field uses.
+  const over = await renderPage(
+    'HelpToBuyIsaCalculator',
+    '/help-to-buy-isa-calculator',
+    '#amount=250',
+  )
+  assert.ok(over.includes('Enter an amount between £0 and £200.'), 'no message for £250 a month')
 })
 
 test('pages [own working] a page with no link renders as it is built', async () => {
