@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import CalculatorLayout from '../components/CalculatorLayout'
 import { CheckboxField, Chips, NumberField, SelectField, TextField } from '../components/Fields'
 import { FieldRow, InputCard, InputNote, InputSection, MoreOptions } from '../components/InputCard'
@@ -488,7 +489,8 @@ function ResultNotices({ result, hasBonus }) {
       <Notice key="child-benefit">
         Your adjusted net income is over {formatGBP(CHILD_BENEFIT_CHARGE.threshold)}. If you or your
         partner get Child Benefit, you may have to pay some of it back through the High Income Child
-        Benefit Charge. That is not included here.
+        Benefit Charge. That is not included here. The{' '}
+        <Link to="/child-benefit-calculator">Child Benefit calculator</Link> works it out.
       </Notice>,
     )
   }

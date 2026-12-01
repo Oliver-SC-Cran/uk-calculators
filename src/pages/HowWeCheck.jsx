@@ -8,8 +8,10 @@ import { CONTACT_EMAIL } from '../routes'
 // the site is built and tested (CLAUDE.md, package.json, src/lib/rates/ and the
 // tests in src/lib/), so check it again when that changes. "If any of them
 // fails, the build stops" is true because npm run build runs npm test first. On 30 October 2026 there
-// were 359 tests, 85 of them labelled [gov.uk] and 1 [gov.scot].
-const LAST_UPDATED = '2026-11-13'
+// were 359 tests, 85 of them labelled [gov.uk] and 1 [gov.scot]. On 1 December
+// 2026, with the Child Benefit calculator, there were 478: 108 [gov.uk], 1
+// [gov.scot], 1 [tpr], 362 [own working] and 6 route checks with no label.
+const LAST_UPDATED = '2026-12-01'
 
 // The About page links to this heading as /how-we-check#how-we-worked-this-out.
 const WORKING_SECTION_ID = 'how-we-worked-this-out'
@@ -48,6 +50,10 @@ export default function HowWeCheck() {
         <li>
           HMRC&apos;s technical specification for payroll software, for how a tax code becomes
           tax-free pay on each pay day
+        </li>
+        <li>
+          the law itself on legislation.gov.uk, where gov.uk does not say how a sum is rounded, such
+          as the High Income Child Benefit Charge
         </li>
         <li>the Scottish Government, for Scottish income tax</li>
         <li>
@@ -94,7 +100,14 @@ export default function HowWeCheck() {
         <Source href="https://www.tax.service.gov.uk/calculate-stamp-duty-land-tax">
           HMRC&apos;s Stamp Duty Land Tax calculator
         </Source>
-        .
+        . The <Link to="/child-benefit-calculator">Child Benefit calculator</Link> is checked
+        against{' '}
+        <Source href="https://www.gov.uk/child-benefit-tax-calculator">
+          gov.uk&apos;s Child Benefit tax calculator
+        </Source>
+        . It follows the law, which rounds the Child Benefit for the year down to the pound before
+        working out the charge, and gov.uk&apos;s calculator does not, so on some incomes the charge
+        here is £1 less. The tests record where.
       </p>
       <p>
         Each calculation test records where its expected answer came from: an example or a

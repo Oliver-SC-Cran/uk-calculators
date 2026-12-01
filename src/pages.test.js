@@ -177,6 +177,71 @@ test('/help-to-buy-isa-calculator [own working] shows the bonus the calculation 
   assert.ok(over.includes('Enter an amount between £0 and £200.'), 'no message for £250 a month')
 })
 
+test('/child-benefit-calculator [own working] shows only figures for every choice that changes the rules', async () => {
+  // Each tax year, with and without a partner, each kind of pension and who
+  // gets the Child Benefit, with incomes either side of each step of the taper,
+  // equal incomes, and blank or unusable answers.
+  const incomes = [
+    ['0', '0'],
+    ['60199', '60199'],
+    ['60200', '35000'],
+    ['70000', '70000'],
+    ['66000', '79999'],
+    ['1000000000', ''],
+    ['-5', 'abc'],
+  ]
+  for (const taxYear of ['2026/27', '2027/28']) {
+    for (const hasPartner of ['true', 'false']) {
+      for (const pensionType of ['salarySacrifice', 'netPay', 'reliefAtSource']) {
+        for (const claimant of ['you', 'partner']) {
+          for (const [income, partnerIncome] of incomes) {
+            for (const children of ['1', '3', '20', '0']) {
+              const link = `#${new URLSearchParams({ taxYear, children, income, pension: 4000, pensionType, giftAid: 250, hasPartner, partnerIncome, partnerPensionType: pensionType, claimant })}`
+              const html = await renderPage(
+                'ChildBenefitCalculator',
+                '/child-benefit-calculator',
+                link,
+              )
+              const found = NOT_A_FIGURE.exec(html)
+              assert.equal(
+                found,
+                null,
+                `${link} shows "${found?.[0]}": ${html.slice(Math.max(0, (found?.index ?? 0) - 120), (found?.index ?? 0) + 60)}`,
+              )
+            }
+          }
+        }
+      }
+    }
+  }
+})
+
+test('/child-benefit-calculator [own working] shows the charge the calculation gives', async () => {
+  // Two children in 2026/27 and £70,000: 50% of £2,382 is £1,191, and
+  // £2,382.35 less that is kept.
+  const link = '#children=2&income=70000&hasPartner=false'
+  const html = await renderPage('ChildBenefitCalculator', '/child-benefit-calculator', link)
+  assert.ok(html.includes('£1,191'), 'no £1,191 charge')
+  assert.ok(html.includes('£1,191.35'), 'no £1,191.35 kept')
+  assert.ok(html.includes('53 weeks'), 'no 53 weeks')
+  // 2027/28 has 52 weeks and says its rates are provisional.
+  const next = await renderPage(
+    'ChildBenefitCalculator',
+    '/child-benefit-calculator',
+    '#taxYear=2027%2F28&children=1&income=0',
+  )
+  assert.ok(next.includes('52 weeks'), 'no 52 weeks in 2027/28')
+  assert.ok(next.includes('£1,456.00'), 'no £1,456.00 in 2027/28')
+  assert.ok(next.includes('provisional'), 'no provisional note in 2027/28')
+  // No children is not allowed, with a plain message.
+  const none = await renderPage(
+    'ChildBenefitCalculator',
+    '/child-benefit-calculator',
+    '#children=0',
+  )
+  assert.ok(none.includes('Enter a whole number between 1 and 20.'), 'no message for 0 children')
+})
+
 test('pages [own working] a page with no link renders as it is built', async () => {
   // The starting figures are the ones the built HTML holds.
   const html = await renderPage('SalaryCalculator', '/salary-calculator', null)

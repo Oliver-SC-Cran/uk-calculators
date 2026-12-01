@@ -19,6 +19,7 @@ export const pageFiles = {
   '/mortgage-overpayment-calculator': 'MortgageOverpaymentCalculator',
   '/stamp-duty-calculator': 'StampDutyCalculator',
   '/maternity-pay-calculator': 'MaternityPayCalculator',
+  '/child-benefit-calculator': 'ChildBenefitCalculator',
   '/minimum-wage-calculator': 'MinimumWageCalculator',
   '/student-loan-calculator': 'StudentLoanCalculator',
   '/guides': 'guides/Guides',

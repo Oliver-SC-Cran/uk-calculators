@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useMemo } from 'react'
 import CalculatorLayout from '../components/CalculatorLayout'
 import { Chips, NumberField, SelectField, TextField } from '../components/Fields'
@@ -143,7 +144,8 @@ function Warning({ code, result, plan, scottish }) {
       <Notice warning>
         This rise takes your adjusted net income over {formatGBP(CHILD_BENEFIT_CHARGE.threshold)}.
         If you or your partner get Child Benefit, you may have to pay some of it back through the
-        High Income Child Benefit Charge. That is not included in these figures.
+        High Income Child Benefit Charge. That is not included in these figures. The{' '}
+        <Link to="/child-benefit-calculator">Child Benefit calculator</Link> works it out.
       </Notice>
     )
   }

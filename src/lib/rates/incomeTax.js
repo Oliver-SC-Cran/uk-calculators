@@ -97,15 +97,27 @@ export const INCOME_TAX_RATES = {
       rates: { basic: 0.2, higher: 0.4, additional: 0.45 },
     },
 
-    // The High Income Child Benefit Charge, on adjusted net income.
-    // Source: https://www.gov.uk/child-benefit-tax-charge
+    // The High Income Child Benefit Charge, on adjusted net income. The charge
+    // is (ANI - threshold) / taperStep per cent of the year's Child Benefit, at
+    // most 100%. The Child Benefit for the year, the percentage and the charge
+    // are each rounded down to a whole number (s681C(3)). Read on
+    // legislation.gov.uk on 1 December 2026 (up to date to 27 November 2026).
+    // Sources: https://www.gov.uk/child-benefit-tax-charge
+    //          https://www.legislation.gov.uk/ukpga/2003/1/section/681C
     childBenefitCharge: {
-      threshold: 60000, // adjusted net income above this can trigger the charge
-      fullyRepaidAt: 80000, // above this, all of the Child Benefit is paid back
+      threshold: 60000, // adjusted net income above this can trigger the charge (L)
+      taperStep: 200, // 1% of the Child Benefit for every whole £200 over the threshold (X)
+      fullyRepaidAt: 80000, // from this, all of the Child Benefit is charged
     },
 
-    // Child Benefit, a week. Used in the guides only.
-    // Source: https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances
+    // Child Benefit, a week. Paid for each week that starts on a Monday in the
+    // tax year (ITEPA 2003 s681H(3)), so 2026/27, from Monday 6 April 2026 to
+    // Monday 5 April 2027, has 53. gov.uk's Child Benefit tax calculator gives
+    // £1,433.65 for one child for the year (53 times £27.05, run on 1 December
+    // 2026). The 2026 up-rating order (SI 2026/232) came into force on 6 April 2026.
+    // Sources: https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances
+    //          https://www.gov.uk/government/publications/rates-and-allowances-tax-credits-child-benefit-and-guardians-allowance/tax-credits-child-benefit-and-guardians-allowance
+    //          https://www.gov.uk/child-benefit-tax-calculator
     childBenefit: {
       eldestOrOnlyChild: 27.05,
       otherChildren: 17.9, // for each other child
@@ -132,7 +144,8 @@ export const INCOME_TAX_RATES = {
 
   // Announced for 2027/28 (ANNOUNCED_TAX_YEARS in taxYear.js), so this holds
   // only what Budget 2026 published: the UK main rates and bands, tax on
-  // savings, employee National Insurance and Child Benefit. The Scottish and
+  // savings, employee National Insurance and Child Benefit, plus the High
+  // Income Child Benefit Charge as the law sets it (see below). The Scottish and
   // Welsh rates, the monthly National Insurance thresholds and the rest are
   // added when the year is, in April 2027. Only the savings interest tax and
   // mileage allowance calculators and the guides read it. Checked against
@@ -180,9 +193,20 @@ export const INCOME_TAX_RATES = {
         weekly: { lowerEarningsLimit: 133, primaryThreshold: 242, upperEarningsLimit: 967 },
       },
     },
+    // HMRC's rates page (updated 10 November 2026) marks these "provisional".
     childBenefit: {
       eldestOrOnlyChild: 28,
       otherChildren: 18.55,
+    },
+    // Not an announced figure: the charge's threshold and taper are in ITEPA
+    // 2003 s681C with no end date, and Budget 2026 announced no change. The
+    // Treasury can change them by order only for tax years that start after
+    // the order is made (s681F). So these are the law as it stands on
+    // 1 December 2026, and the child benefit calculator says so.
+    childBenefitCharge: {
+      threshold: 60000,
+      taperStep: 200,
+      fullyRepaidAt: 80000,
     },
   },
 }
@@ -202,13 +226,54 @@ export const INCOME_TAX_FREEZE = {
   announcedAt: 'Budget 2025',
 }
 
-// Budget 2026: HMRC will set Child Benefit overpayments against the High Income
-// Child Benefit Charge automatically, through Finance Bill 2026-27, back to when
-// the charge began. Not a rate, so not kept by tax year.
-// Source: https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html
+// Budget 2026: legislation in Finance Bill 2026-27 "to offset Child Benefit
+// overpayments against High Income Child Benefit Charge (HICBC) payments made
+// in relation to that overpayment", in effect from Royal Assent and going back
+// to the charge's introduction in January 2013 (OOTLAR paragraph 1.88, updated
+// 5 November 2026, read on 1 December 2026). Not a rate, so not kept by tax year.
+// Source: https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar
 export const CHILD_BENEFIT_CHARGE_OFFSET = {
   law: 'Finance Bill 2026-27',
   backTo: 'January 2013',
+}
+
+// How the High Income Child Benefit Charge is paid, and what claiming Child
+// Benefit gives even with payments switched off. Not rates, so not kept by tax
+// year. All read on gov.uk on 1 December 2026.
+// - Through PAYE, with HMRC's "Pay the High Income Child Benefit Charge"
+//   service, if no Self Assessment return is needed for another reason, for
+//   the current or previous tax year, on or before 31 January after the tax
+//   year. Autumn Budget 2024 said employed people could report Child Benefit
+//   "through their tax code from 2025" (OOTLAR paragraph 2.15). gov.uk gives
+//   no start date for the service, so the site does not state one.
+// - Otherwise through Self Assessment, registering by 5 October after the tax
+//   year if no return is sent already.
+// - Opting out of payments: still registered, no charge, National Insurance
+//   credits towards the State Pension while the child is under 12, the child's
+//   National Insurance number shortly before 16, and payments can restart.
+// Sources: https://www.gov.uk/child-benefit-tax-charge/pay-tax-charge-paye
+//          https://www.gov.uk/child-benefit-tax-charge/pay-tax-charge-self-assessment
+//          https://www.gov.uk/child-benefit-tax-charge/stop-child-benefit
+//          https://www.gov.uk/child-benefit-tax-charge/restart-child-benefit
+//          https://www.gov.uk/child-benefit
+export const CHILD_BENEFIT_CHARGE_PAYMENT = {
+  payeBy: '31 January', // after the tax year
+  registerForSelfAssessmentBy: '5 October', // after the tax year
+}
+export const CHILD_BENEFIT_CLAIM = {
+  nationalInsuranceCreditsChildUnder: 12,
+  childsNumberAround: 16, // "shortly before they turn 16"
+}
+
+// Spring Budget 2024 said the charge would move to "a system based on
+// household rather than individual incomes by April 2026". Autumn Budget 2024
+// said "the government will not proceed with the reform to base the High
+// Income Child Benefit Charge (HICBC) on household incomes" (OOTLAR paragraph
+// 2.15, read word for word on 1 December 2026). Budget 2026 said nothing more.
+// Source: https://www.gov.uk/government/publications/autumn-budget-2024-overview-of-tax-legislation-and-rates-ootlar/autumn-budget-2024-overview-of-tax-legislation-and-rates-ootlar
+export const CHILD_BENEFIT_CHARGE_HOUSEHOLD_REFORM = {
+  proposedAt: 'Spring Budget 2024',
+  droppedAt: 'Autumn Budget 2024',
 }
 
 // How tax on savings interest is paid. Not a rate, so not kept by tax year.

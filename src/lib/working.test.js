@@ -7,6 +7,7 @@
 
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { calculateChildBenefit } from './childBenefit.js'
 import { calculateCompoundInterest } from './compoundInterest.js'
 import { projectHelpToBuyIsa } from './helpToBuyIsa.js'
 import { calculateTakeHome } from './incomeTax.js'
@@ -445,6 +446,25 @@ test('working [own working] savings interest tax adds up to the tax on the inter
   )) {
     const r = calculateSavingsTax({ otherIncome, interest, scottish, taxYear })
     checkHeadline(r.working, r.total, `savings ${otherIncome} ${interest} ${scottish} ${taxYear}`)
+  }
+})
+
+test('working [own working] Child Benefit adds up to what is kept after the charge', () => {
+  const incomes = [0, 59999, 60000, 60199, 60200, 66000, 79999, 80000, 250000, -5, NaN]
+  for (const [children, yours, partner, pensionType, taxYear] of product(
+    [0, 1, 2, 3, 20],
+    incomes,
+    [null, 30000, 70000, 85000],
+    ['salarySacrifice', 'netPay', 'reliefAtSource'],
+    ['2026/27', '2027/28'],
+  )) {
+    const r = calculateChildBenefit({
+      children,
+      you: { income: yours, pension: 3000, pensionType, giftAid: 400 },
+      partner: partner === null ? null : { income: partner },
+      taxYear,
+    })
+    checkHeadline(r.working, r.kept, `child benefit ${children} ${yours} ${partner} ${taxYear}`)
   }
 })
 

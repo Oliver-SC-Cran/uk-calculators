@@ -40,6 +40,11 @@ const groups = [
         description: 'Statutory pay, whether you qualify and your key dates.',
       },
       {
+        path: '/child-benefit-calculator',
+        description:
+          'Your Child Benefit and how much the High Income Child Benefit Charge takes back.',
+      },
+      {
         path: '/redundancy-calculator',
         description: 'The legal minimum from your age, service and weekly pay.',
       },

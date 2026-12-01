@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import GuidePage from '../../components/GuidePage'
+import { grossedUp } from '../../lib/adjustedNetIncome'
 import { CHILDCARE, INCOME_TAX, NATIONAL_INSURANCE } from '../../lib/rates/incomeTax'
 import { SALARY_SACRIFICE_CHANGE } from '../../lib/rates/pensions'
 import { STUDENT_LOAN } from '../../lib/rates/studentLoans'
@@ -43,7 +44,7 @@ export default function TaxTrap() {
 
   // Gift Aid and relief at source pensions: HMRC counts what you paid plus the
   // basic rate tax added on top.
-  const grossUp = 1 / (1 - basicRate)
+  const grossUp = grossedUp(1)
   const donation = 800
   const donationGross = donation * grossUp
   const allowanceBack = donationGross / 2

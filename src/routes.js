@@ -6,7 +6,7 @@
 // useCalculatorState (see "Share links" in CLAUDE.md). The privacy policy
 // lists them from here, and routes.test.js checks the two agree.
 
-import { INCOME_TAX, NEXT_YEAR_SAVINGS_TAX } from './lib/rates/incomeTax.js'
+import { CHILD_BENEFIT_CHARGE, INCOME_TAX, NEXT_YEAR_SAVINGS_TAX } from './lib/rates/incomeTax.js'
 import { BUDGET_2026 } from './lib/rates/budget.js'
 import {
   CASH_ISA_CUT_SCRAPPED,
@@ -92,6 +92,13 @@ export const routes = [
     sharedLinks: true,
     title: `Maternity pay calculator ${TAX_YEAR}: SMP, SPP and employer reclaim`,
     description: `Work out Statutory Maternity Pay (SMP) or Paternity Pay at £${PARENTAL_PAY.weeklyRate.toFixed(2)} a week from ${PARENTAL_PAY.ratesFrom}, check who qualifies, and see what an employer can reclaim from HMRC.`,
+  },
+  {
+    path: '/child-benefit-calculator',
+    name: 'Child Benefit calculator',
+    sharedLinks: true,
+    title: `Child Benefit calculator ${TAX_YEAR}: high income charge`,
+    description: `Work out your Child Benefit for ${TAX_YEAR} and the High Income Child Benefit Charge: 1% for every ${pounds(CHILD_BENEFIT_CHARGE.taperStep)} of adjusted net income over ${pounds(CHILD_BENEFIT_CHARGE.threshold)}, for you or your partner.`,
   },
   {
     path: '/isa-calculator',

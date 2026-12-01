@@ -70,9 +70,11 @@ test('rates: an announced year comes after the current one and holds only announ
   assert.ok(NEXT_TAX_YEAR in ANNOUNCED_TAX_YEARS)
   // Budget 2026 published the 2027/28 income tax bands, savings figures,
   // National Insurance and Child Benefit, and nothing else this site uses
-  // (no Scottish or Welsh rates). Each part has the same fields as the current
-  // year's, apart from the payroll limit, which is not a Budget figure, and
-  // the monthly National Insurance thresholds, which Annex A does not give.
+  // (no Scottish or Welsh rates). The High Income Child Benefit Charge is
+  // there too, as the law sets it with no end date. Each part has the same
+  // fields as the current year's, apart from the payroll limit, which is not a
+  // Budget figure, and the monthly National Insurance thresholds, which Annex A
+  // does not give.
   const announced = INCOME_TAX_RATES[NEXT_TAX_YEAR]
   const current = INCOME_TAX_RATES[CURRENT_TAX_YEAR]
   assert.deepEqual(Object.keys(announced), [
@@ -80,7 +82,9 @@ test('rates: an announced year comes after the current one and holds only announ
     'savingsTax',
     'nationalInsurance',
     'childBenefit',
+    'childBenefitCharge',
   ])
+  assert.deepEqual(announced.childBenefitCharge, current.childBenefitCharge)
   const currentIncomeTax = Object.keys(current.incomeTax).filter(
     (key) => key !== 'maxShareOfPayTaken',
   )
@@ -139,6 +143,18 @@ test('rates: Child Benefit a week in 2026/27 and 2027/28 [gov.uk]', () => {
     eldestOrOnlyChild: 28,
     otherChildren: 18.55,
   })
+})
+
+test('rates: the High Income Child Benefit Charge threshold and taper [gov.uk]', () => {
+  // gov.uk's High Income Child Benefit Charge overview and ITEPA 2003 s681C on
+  // legislation.gov.uk, both read on 1 December 2026: "1% of your Child Benefit
+  // for every £200 you earn over £60,000", and all of it over £80,000 (L is
+  // £60,000 and X is £200 in s681C(2)).
+  for (const year of ['2026/27', '2027/28']) {
+    const charge = INCOME_TAX_RATES[year].childBenefitCharge
+    assert.deepEqual(charge, { threshold: 60000, taperStep: 200, fullyRepaidAt: 80000 }, year)
+    assert.equal(charge.threshold + 100 * charge.taperStep, charge.fullyRepaidAt, year)
+  }
 })
 
 test('rates: employee National Insurance in 2026/27 and 2027/28 [gov.uk]', () => {
