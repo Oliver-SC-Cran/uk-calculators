@@ -8,6 +8,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { calculateCompoundInterest } from './compoundInterest.js'
+import { projectHelpToBuyIsa } from './helpToBuyIsa.js'
 import { calculateTakeHome } from './incomeTax.js'
 import { calculateISAAllowance } from './isa.js'
 import { projectLifetimeIsa } from './lifetimeIsa.js'
@@ -366,6 +367,40 @@ test('working [own working] a Lifetime ISA adds up to its projected value', () =
       purchaseAge: 50,
     })
     checkHeadline(r.working, r.value, `Lifetime ISA ${age} ${contribution} ${frequency}`)
+  }
+})
+
+test('working [own working] a Help to Buy ISA adds up to what goes towards the home', () => {
+  for (const [
+    currentBalance,
+    monthlyPayment,
+    stillPaying,
+    ratePercent,
+    buyMonth,
+    homePrice,
+    inLondon,
+  ] of product(
+    [0, 1599.99, 1600, 1600.02, 11999.99, 12000, 50000, NaN],
+    [0, 200],
+    [true, false],
+    [0, 3.5],
+    ['2026-12', '2027-06', '2029-12', '2030-11', '2030-12'],
+    [0, 250000, 300000],
+    [false, true],
+  )) {
+    const r = projectHelpToBuyIsa({
+      today: '2026-12-01',
+      currentBalance,
+      monthlyPayment,
+      stillPaying,
+      ratePercent,
+      buyMonth,
+      homePrice,
+      inLondon,
+    })
+    const where = `Help to Buy ISA ${currentBalance} ${monthlyPayment} ${buyMonth} ${homePrice} ${inLondon}`
+    checkHeadline(r.working, r.towardsHome, where)
+    assert.ok(Math.abs(r.working[1].total.value - r.bonus) < 0.005, where)
   }
 })
 

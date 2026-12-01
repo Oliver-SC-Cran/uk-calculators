@@ -8,7 +8,12 @@
 
 import { INCOME_TAX, NEXT_YEAR_SAVINGS_TAX } from './lib/rates/incomeTax.js'
 import { BUDGET_2026 } from './lib/rates/budget.js'
-import { CASH_ISA_CUT_SCRAPPED, ISA, LIFETIME_ISA_REFORM } from './lib/rates/isa.js'
+import {
+  CASH_ISA_CUT_SCRAPPED,
+  HELP_TO_BUY_ISA,
+  ISA,
+  LIFETIME_ISA_REFORM,
+} from './lib/rates/isa.js'
 import { MILEAGE_RATES } from './lib/rates/mileage.js'
 import { MINIMUM_WAGE } from './lib/rates/minimumWage.js'
 import { PARENTAL_PAY } from './lib/rates/parentalPay.js'
@@ -101,6 +106,13 @@ export const routes = [
     sharedLinks: true,
     title: 'Lifetime ISA (LISA) calculator: bonus, savings and withdrawals',
     description: `Project your Lifetime ISA for ${TAX_YEAR} with the ${ISA.lisaBonusRate * 100}% government bonus, for a first home or age ${ISA.lisaAccessAge}, and see what you would get back after the ${ISA.lisaWithdrawalChargeRate * 100}% withdrawal charge.`,
+  },
+  {
+    path: '/help-to-buy-isa-calculator',
+    name: 'Help to Buy ISA calculator',
+    sharedLinks: true,
+    title: 'Help to Buy ISA calculator: bonus, price limits and deadlines',
+    description: `Work out your Help to Buy ISA bonus (${HELP_TO_BUY_ISA.bonusRate * 100}%, up to ${pounds(HELP_TO_BUY_ISA.maxBonus)}) when you buy, check the ${pounds(HELP_TO_BUY_ISA.propertyCap)} and ${pounds(HELP_TO_BUY_ISA.propertyCapLondon)} London price limits, and the ${HELP_TO_BUY_ISA.paymentsUntil.slice(-4)} and ${HELP_TO_BUY_ISA.bonusClaimBy.slice(-4)} deadlines.`,
   },
   {
     path: '/savings-interest-tax-calculator',

@@ -7,7 +7,7 @@ import CalculatorGuide from '../components/CalculatorGuide'
 import Source from '../components/Source'
 
 // Change this by hand whenever the wording or the figures in this guide change.
-const LAST_UPDATED = '2026-11-02'
+const LAST_UPDATED = '2026-12-01'
 
 export default function LifetimeIsaGuide() {
   const { overallAllowance, lisaLimit, lisaBonusRate, lisaMinOpenAge, lisaMaxOpenAge } = ISA
@@ -144,7 +144,9 @@ export default function LifetimeIsaGuide() {
         {helpToBuy.paymentsUntil}. The government adds {percent(helpToBuy.bonusRate)}, up to{' '}
         {gbp(helpToBuy.maxBonus)}, when you buy your first home, and the bonus must be claimed by{' '}
         {helpToBuy.bonusClaimBy}. The home must cost {gbp(helpToBuy.propertyCap)} or less, or{' '}
-        {gbp(helpToBuy.propertyCapLondon)} or less in London.
+        {gbp(helpToBuy.propertyCapLondon)} or less in London. The{' '}
+        <Link to="/help-to-buy-isa-calculator">Help to Buy ISA calculator</Link> works out the bonus
+        for the month you plan to buy.
       </p>
       <p>
         You can have both accounts, but you can only use the government bonus from one of them to

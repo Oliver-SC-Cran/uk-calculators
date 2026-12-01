@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ISA } from '../lib/rates/isa'
+import { HELP_TO_BUY_ISA, ISA } from '../lib/rates/isa'
 import { NEXT_TAX_YEAR_START, TAX_YEAR } from '../lib/rates/taxYear'
 import { percent } from '../lib/format'
 import { guides, routes } from '../routes'
@@ -68,6 +68,10 @@ const groups = [
       {
         path: '/lifetime-isa-calculator',
         description: `What the ${percent(ISA.lisaBonusRate)} bonus and growth could add up to, for a first home or later life.`,
+      },
+      {
+        path: '/help-to-buy-isa-calculator',
+        description: `Your ${percent(HELP_TO_BUY_ISA.bonusRate)} bonus when you buy, the price limits and the deadlines.`,
       },
       {
         path: '/compound-interest-calculator',

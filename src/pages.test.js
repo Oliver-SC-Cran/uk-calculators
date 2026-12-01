@@ -119,6 +119,57 @@ test('/salary-calculator [own working] shows the take-home pay the calculation g
   }
 })
 
+test('/help-to-buy-isa-calculator [own working] shows only figures for every choice that changes the rules', async () => {
+  // Where the home is, a Lifetime ISA, still paying in, and buying before and
+  // after each deadline, with balances either side of the smallest and largest
+  // bonus. The built page works from the day the calculator was last updated
+  // (1 December 2026), so the expected figures are fixed.
+  for (const where of ['outside', 'london']) {
+    for (const lisa of ['no', 'yes']) {
+      for (const paying of ['yes', 'no']) {
+        for (const [buyMonth, buyYear] of [
+          ['12', 2026],
+          ['11', 2029],
+          ['01', 2030],
+          ['12', 2030],
+          ['06', 2026],
+        ]) {
+          for (const [balance, price] of [
+            [0, ''],
+            [1599.99, 250000],
+            [12000, 450000],
+            [1_000_000_000, 1_000_000_000],
+          ]) {
+            const link = `#${new URLSearchParams({ balance, paying, amount: 200, rate: 4, buyMonth, buyYear, price, where, lisa })}`
+            const html = await renderPage(
+              'HelpToBuyIsaCalculator',
+              '/help-to-buy-isa-calculator',
+              link,
+            )
+            const found = NOT_A_FIGURE.exec(html)
+            assert.equal(
+              found,
+              null,
+              `${link} shows "${found?.[0]}": ${html.slice(Math.max(0, (found?.index ?? 0) - 120), (found?.index ?? 0) + 60)}`,
+            )
+            if (buyYear === 2026 && buyMonth === '06') {
+              assert.ok(html.includes('Enter a month from December 2026 on.'), `${link} no prompt`)
+            }
+          }
+        }
+      }
+    }
+  }
+})
+
+test('/help-to-buy-isa-calculator [own working] shows the bonus the calculation gives', async () => {
+  const link = '#balance=4000&paying=no&rate=0&buyMonth=12&buyYear=2026&price=250000'
+  const html = await renderPage('HelpToBuyIsaCalculator', '/help-to-buy-isa-calculator', link)
+  // gov.uk's example: £4,000 of savings gets £1,000, £5,000 in all.
+  assert.ok(html.includes('£1,000.00'), 'no £1,000.00 bonus')
+  assert.ok(html.includes('£5,000.00'), 'no £5,000.00 total')
+})
+
 test('pages [own working] a page with no link renders as it is built', async () => {
   // The starting figures are the ones the built HTML holds.
   const html = await renderPage('SalaryCalculator', '/salary-calculator', null)

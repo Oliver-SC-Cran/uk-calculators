@@ -12,6 +12,7 @@ export const pageFiles = {
   '/redundancy-calculator': 'RedundancyCalculator',
   '/isa-calculator': 'ISACalculator',
   '/lifetime-isa-calculator': 'LifetimeIsaCalculator',
+  '/help-to-buy-isa-calculator': 'HelpToBuyIsaCalculator',
   '/savings-interest-tax-calculator': 'SavingsTaxCalculator',
   '/compound-interest-calculator': 'CompoundInterestCalculator',
   '/pension-calculator': 'PensionCalculator',

@@ -1,7 +1,7 @@
 // The Lifetime ISA calculator. Its rules (ages, the yearly limit, the bonus and
 // the withdrawal charge) are in rates/isa.js, by tax year.
 
-import { atLeastZero } from './numbers.js'
+import { atLeastZero, monthlyGrowthFor } from './numbers.js'
 import { ISA_RATES } from './rates/isa.js'
 import { forTaxYear } from './rates/taxYear.js'
 import { add, part, subtract, total } from './working.js'
@@ -42,7 +42,7 @@ export function projectLifetimeIsa({
   const startAge = Math.floor(atLeastZero(age))
   const already = atLeastZero(currentBalance)
   const amount = atLeastZero(contribution)
-  const monthlyGrowth = (1 + atLeastZero(growthPercent) / 100) ** (1 / 12) - 1
+  const monthlyGrowth = monthlyGrowthFor(growthPercent)
   const goalAge = goal === 'retirement' ? lisaAccessAge : Math.floor(atLeastZero(purchaseAge))
   const years = Math.max(0, goalAge - startAge)
 

@@ -3,7 +3,7 @@
 // 6 April 2029, so only the guides use this. Its rules are in
 // LIFETIME_ISA_REFORM in rates/isa.js.
 
-import { atLeastZero } from './numbers.js'
+import { atLeastZero, monthlyGrowthFor } from './numbers.js'
 import { LIFETIME_ISA_REFORM } from './rates/isa.js'
 
 /**
@@ -35,7 +35,7 @@ export function projectFirstTimeBuyerIsa({
 
   const amount = atLeastZero(contribution)
   const months = Math.floor(atLeastZero(years)) * 12
-  const monthlyGrowth = (1 + atLeastZero(growthPercent) / 100) ** (1 / 12) - 1
+  const monthlyGrowth = monthlyGrowthFor(growthPercent)
 
   let balance = 0
   let paidIn = 0

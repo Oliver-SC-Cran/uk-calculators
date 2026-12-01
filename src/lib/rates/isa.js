@@ -79,23 +79,44 @@ export const CASH_ISA_CUT_SCRAPPED = {
 }
 
 // Not a rate, so not kept by tax year: the Help to Buy ISA, which closed to new
-// savers in 2019, for the Lifetime ISA guide. Existing accounts can still be paid
-// into, and their bonus claimed, until the dates below. gov.uk's Help to Buy ISA
-// page gives these dates as months only ("until November 2029", "until November
-// 2030"), and HM Treasury's savings statistics give the days. Checked on gov.uk
-// on 2 November 2026.
+// savers in 2019, for the Help to Buy ISA calculator and the Lifetime ISA guide.
+// Existing accounts can still be paid into, and their bonus claimed, until the
+// dates below. gov.uk's Help to Buy ISA page gives these dates as months only
+// ("until November 2029", "until November 2030"), and HM Treasury's savings
+// statistics give the days. HM Treasury's response on the First Time Buyer ISA
+// says Help to Buy ISAs are "due to close" on 1 December 2030.
+//
+// The bonus is 25% of the balance when the account is closed, interest
+// included, and it has a minimum of £400 (HM Treasury's scheme outline,
+// paragraphs 3.10 and 3.11, and gov.uk's 2016 story). gov.uk's example table
+// starts at £1,600 savings and a £400 bonus. The conveyancer applies for it
+// within 12 months of the account being closed (gov.uk's 2016 story, and
+// HMRC's conveyancers' Lifetime ISA guidance, updated 28 October 2026). How
+// the bonus is rounded is not published. gov.uk does not say what counts as
+// London. All checked on 1 December 2026.
 // Sources: https://www.gov.uk/help-to-buy-isa
 //          https://www.gov.uk/government/statistics/annual-savings-statistics-2026/annual-savings-statistics-background-and-methodology (section 3.4)
+//          https://www.gov.uk/government/publications/help-to-buy-isa (the scheme outline, March 2015)
+//          https://www.gov.uk/government/news/help-to-buy-isa-6-things-you-might-not-know
+//          https://www.gov.uk/government/publications/conveyancers-lifetime-isa-technical-guidance/conveyancers-lifetime-isa-technical-guidance
 //          https://www.gov.uk/lifetime-isa/withdrawing-money-from-your-lifetime-isa
 //          https://www.gov.uk/guidance/transfer-lifetime-isas-between-managers
 export const HELP_TO_BUY_ISA = {
-  checkedOn: '2 November 2026',
+  checkedOn: '1 December 2026',
   closedToNewSavers: '30 November 2019',
   paymentsUntil: '30 November 2029',
+  // The last month a payment can go in, for the calculator.
+  lastPaymentMonth: '2029-11',
   bonusClaimBy: '1 December 2030',
+  // The last month a purchase gets the bonus in the calculator: the bonus has
+  // to be claimed by 1 December 2030.
+  lastBuyingMonth: '2030-11',
   monthlyLimit: 200, // the most you can pay in each month
-  bonusRate: 0.25, // added when you buy your first home
-  maxBonus: 3000,
+  firstMonthExtra: 1000, // more that could be paid in when the account was opened
+  bonusRate: 0.25, // of the closing balance, interest included, when you buy your first home
+  minBonus: 400, // so the closing balance must be at least £1,600
+  maxBonus: 3000, // reached on a closing balance of £12,000
+  claimWithinMonthsOfClosing: 12,
   propertyCap: 250000, // the most the home can cost
   propertyCapLondon: 450000, // the most the home can cost in London
 }
