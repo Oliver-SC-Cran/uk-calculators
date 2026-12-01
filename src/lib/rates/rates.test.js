@@ -68,17 +68,31 @@ test('rates: an announced year comes after the current one and holds only announ
     assert.ok(year > CURRENT_TAX_YEAR, `${year} is not after ${CURRENT_TAX_YEAR}`)
   }
   assert.ok(NEXT_TAX_YEAR in ANNOUNCED_TAX_YEARS)
-  // Budget 2026 published the 2027/28 income tax bands and savings figures,
-  // and nothing else this site uses. Each part has the same fields as the
-  // current year's, apart from the payroll limit, which is not a Budget figure.
+  // Budget 2026 published the 2027/28 income tax bands, savings figures,
+  // National Insurance and Child Benefit, and nothing else this site uses
+  // (no Scottish or Welsh rates). Each part has the same fields as the current
+  // year's, apart from the payroll limit, which is not a Budget figure, and
+  // the monthly National Insurance thresholds, which Annex A does not give.
   const announced = INCOME_TAX_RATES[NEXT_TAX_YEAR]
   const current = INCOME_TAX_RATES[CURRENT_TAX_YEAR]
-  assert.deepEqual(Object.keys(announced), ['incomeTax', 'savingsTax'])
+  assert.deepEqual(Object.keys(announced), [
+    'incomeTax',
+    'savingsTax',
+    'nationalInsurance',
+    'childBenefit',
+  ])
   const currentIncomeTax = Object.keys(current.incomeTax).filter(
     (key) => key !== 'maxShareOfPayTaken',
   )
   assert.deepEqual(Object.keys(announced.incomeTax), currentIncomeTax)
   assert.deepEqual(Object.keys(announced.savingsTax), Object.keys(current.savingsTax))
+  assert.deepEqual(Object.keys(announced.nationalInsurance), Object.keys(current.nationalInsurance))
+  assert.deepEqual(Object.keys(announced.nationalInsurance.byPayPeriod), ['weekly'])
+  assert.deepEqual(
+    Object.keys(announced.nationalInsurance.byPayPeriod.weekly),
+    Object.keys(current.nationalInsurance.byPayPeriod.weekly),
+  )
+  assert.deepEqual(Object.keys(announced.childBenefit), Object.keys(current.childBenefit))
   // Mileage rates for 2027/28 are known in full: the car and van rates were
   // announced, and the others are set in law from 2026/27 onwards.
   const mileageNext = MILEAGE_RATES[NEXT_TAX_YEAR]
@@ -110,6 +124,61 @@ test('rates: savings rates match the main rates in 2026/27 and are 4 points high
     higher: 0.44,
     additional: 0.49,
   })
+})
+
+test('rates: Child Benefit a week in 2026/27 and 2027/28 [gov.uk]', () => {
+  // Budget 2026 overview of tax legislation and rates, Annex A (updated
+  // 5 November 2026), "Child Benefit (£ per week)", checked on 1 December
+  // 2026: eldest or only child £27.05 and £28.00, other children £17.90 and
+  // £18.55.
+  assert.deepEqual(INCOME_TAX_RATES['2026/27'].childBenefit, {
+    eldestOrOnlyChild: 27.05,
+    otherChildren: 17.9,
+  })
+  assert.deepEqual(INCOME_TAX_RATES['2027/28'].childBenefit, {
+    eldestOrOnlyChild: 28,
+    otherChildren: 18.55,
+  })
+})
+
+test('rates: employee National Insurance in 2026/27 and 2027/28 [gov.uk]', () => {
+  // Annex A (updated 5 November 2026), "Employee and employer Class 1 rates
+  // and thresholds (£ per week)" and the primary rates, checked on 1 December
+  // 2026: LEL £129 and £133, PT £242 and £242, UEL £967 and £967, 8% and 2% in
+  // both years. The yearly primary threshold stays aligned with the £12,570
+  // Personal Allowance and the upper earnings limit with the £50,270 higher
+  // rate threshold until 5 April 2031 (the policy paper on maintaining the
+  // thresholds, 26 November 2025).
+  const now = INCOME_TAX_RATES['2026/27'].nationalInsurance
+  const next = INCOME_TAX_RATES['2027/28'].nationalInsurance
+  assert.deepEqual(now.byPayPeriod.weekly, {
+    lowerEarningsLimit: 129,
+    primaryThreshold: 242,
+    upperEarningsLimit: 967,
+  })
+  assert.deepEqual(next.byPayPeriod.weekly, {
+    lowerEarningsLimit: 133,
+    primaryThreshold: 242,
+    upperEarningsLimit: 967,
+  })
+  for (const year of [now, next]) {
+    assert.deepEqual(
+      [year.primaryThreshold, year.upperEarningsLimit, year.mainRate, year.upperRate],
+      [12570, 50270, 0.08, 0.02],
+    )
+  }
+  assert.equal(next.primaryThreshold, INCOME_TAX_RATES['2027/28'].incomeTax.personalAllowance)
+  assert.equal(next.upperEarningsLimit, INCOME_TAX_RATES['2027/28'].incomeTax.basicRateLimit)
+  // The mileage calculator's note says the 2027/28 figures are the same as
+  // 2026/27's for every yearly threshold and rate.
+  for (const key of ['primaryThreshold', 'upperEarningsLimit', 'mainRate', 'upperRate']) {
+    assert.equal(next[key], now[key], key)
+  }
+  // The weekly lower earnings limit is the one statutory parental pay uses.
+  assert.equal(
+    now.byPayPeriod.weekly.lowerEarningsLimit,
+    PARENTAL_PAY_RATES['2026/27'].lowerEarningsLimit,
+  )
 })
 
 test('rates: mileage rates for 2026/27 and 2027/28 [gov.uk]', () => {

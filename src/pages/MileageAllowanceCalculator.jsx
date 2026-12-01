@@ -27,7 +27,7 @@ import { NEXT_TAX_YEAR, NEXT_TAX_YEAR_START, TAX_YEAR, TAX_YEAR_END } from '../l
 import { MILES, MONEY, PENCE_PER_MILE } from '../lib/validation'
 
 // Change this by hand whenever the calculator's figures or rules change.
-const LAST_UPDATED = '2026-10-30'
+const LAST_UPDATED = '2026-12-01'
 
 const VEHICLE_NAMES = {
   carOrVan: 'Car or van',
@@ -216,7 +216,11 @@ export default function MileageAllowanceCalculator() {
               mile.
             </>
           )}{' '}
-          For {NEXT_TAX_YEAR} it uses the {TAX_YEAR} National Insurance rates.
+          The {NEXT_TAX_YEAR} National Insurance thresholds and rates in Budget 2026&apos;s{' '}
+          <Source href="https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances">
+            rates and allowances
+          </Source>{' '}
+          are the same as in {TAX_YEAR}.
         </Notice>,
       )
     }

@@ -4,9 +4,11 @@ import Source from '../../components/Source'
 import { formatGBP as gbp, formatGBPPence as pence, formatPence, percent } from '../../lib/format'
 import { BUDGET_2026 } from '../../lib/rates/budget'
 import {
+  CHILD_BENEFIT,
   CHILD_BENEFIT_CHARGE_OFFSET,
   INCOME_TAX,
   INCOME_TAX_FREEZE,
+  NEXT_YEAR_CHILD_BENEFIT,
   NEXT_YEAR_SAVINGS_TAX,
   SAVINGS_TAX,
 } from '../../lib/rates/incomeTax'
@@ -29,7 +31,7 @@ import { calculateSavingsTax } from '../../lib/savingsTax'
 import TableScroll from '../../components/TableScroll'
 
 // Change this by hand whenever the wording or the figures in this guide change.
-const LAST_UPDATED = '2026-11-13'
+const LAST_UPDATED = '2026-12-01'
 
 const hourly = (value) => `£${value.toFixed(2)}`
 const rates = ({ basic, higher, additional }) =>
@@ -160,6 +162,15 @@ export default function Budget2026() {
               <td>No, {INCOME_TAX_FREEZE.announcedAt}</td>
             </tr>
             <tr>
+              <th scope="row">
+                Child Benefit rises to {pence(NEXT_YEAR_CHILD_BENEFIT.eldestOrOnlyChild)} a week for
+                the eldest or only child and {pence(NEXT_YEAR_CHILD_BENEFIT.otherChildren)} for each
+                other child
+              </th>
+              <td>The {NEXT_TAX_YEAR} tax year</td>
+              <td>Published in the Budget&apos;s rates and allowances</td>
+            </tr>
+            <tr>
               <th scope="row">Child Benefit overpayments set against the Child Benefit charge</th>
               <td>When {CHILD_BENEFIT_CHARGE_OFFSET.law} becomes law</td>
               <td>Yes</td>
@@ -270,6 +281,19 @@ export default function Budget2026() {
         {pta.incomeForEachPoundLost} above that, and is gone at {gbp(pta.goneAt)}.
       </p>
 
+      <h3>Child Benefit rates</h3>
+      <p>
+        In the {NEXT_TAX_YEAR} tax year, Child Benefit is{' '}
+        {pence(NEXT_YEAR_CHILD_BENEFIT.eldestOrOnlyChild)} a week for the eldest or only child, up
+        from {pence(CHILD_BENEFIT.eldestOrOnlyChild)} in {TAX_YEAR}, and{' '}
+        {pence(NEXT_YEAR_CHILD_BENEFIT.otherChildren)} a week for each other child, up from{' '}
+        {pence(CHILD_BENEFIT.otherChildren)}. These rates are in the Budget&apos;s{' '}
+        <Source href="https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances">
+          rates and allowances
+        </Source>
+        , as updated on {BUDGET_2026.ratesUpdated}.
+      </p>
+
       <h3>Child Benefit charge</h3>
       <p>
         If you were overpaid Child Benefit and also owe the High Income Child Benefit Charge, HMRC
@@ -304,7 +328,8 @@ export default function Budget2026() {
 
       <h2>Where this comes from</h2>
       <p>
-        All from gov.uk, checked on {BUDGET_2026.checkedOn}: the{' '}
+        All from gov.uk, checked on {BUDGET_2026.checkedOn}, with the rates and allowances checked
+        again on {BUDGET_2026.ratesCheckedOn}: the{' '}
         <Source href="https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html">
           Budget 2026 document
         </Source>

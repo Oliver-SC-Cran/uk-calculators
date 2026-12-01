@@ -135,8 +135,10 @@ function extraNationalInsurance(pay, extra, taxYear) {
  *   each a mile. Cars and vans only.
  * - pay: pay for the year before tax, without mileage payments.
  *
- * In a year with no Scottish rates or National Insurance rates yet (2027/28),
- * the current year's are used, and taxRatesYear and niRatesYear say so.
+ * In a year with no Scottish rates yet (2027/28), the current year's are
+ * used, and taxRatesYear says so. The same goes for a year with no National
+ * Insurance rates yet, with niRatesYear. 2027/28 has its own: Budget 2026's
+ * rates and allowances give the thresholds and rates, unchanged from 2026/27.
  */
 export function calculateMileageAllowance({
   vehicle = 'carOrVan',

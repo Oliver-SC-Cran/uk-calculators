@@ -21,7 +21,7 @@ import { calculateSavingsTax, interestFrom, taxSavedInIsa } from '../lib/savings
 import { MONEY, PERCENTAGE } from '../lib/validation'
 
 // Change this by hand whenever the calculator's figures or rules change.
-const LAST_UPDATED = '2026-10-30'
+const LAST_UPDATED = '2026-12-01'
 
 const ENTRY = [
   ['amount', 'I know my interest for the year'],

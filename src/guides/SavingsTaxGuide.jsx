@@ -13,7 +13,7 @@ import { NEXT_TAX_YEAR, NEXT_TAX_YEAR_START, TAX_YEAR } from '../lib/rates/taxYe
 import { calculateSavingsTax } from '../lib/savingsTax'
 
 // Change this by hand whenever the wording or the figures in this guide change.
-const LAST_UPDATED = '2026-10-30'
+const LAST_UPDATED = '2026-12-01'
 
 const both = (settings) => [
   calculateSavingsTax({ ...settings, taxYear: TAX_YEAR }),
@@ -128,12 +128,12 @@ export default function SavingsTaxGuide() {
       <p>
         Banks and building societies tell HMRC how much interest they paid you after each tax year
         ends. If you are employed or get a pension, HMRC sends a tax calculation, usually between
-        June and the following March, and collects the tax through your tax code. It may also add an
-        estimate of this year&apos;s interest to your code. If you have no tax code it can change,
-        it sends a Simple Assessment letter instead. If you have tax to pay and no letter by{' '}
-        {SAVINGS_TAX_PAYMENT.contactHmrcIfNoLetterBy} after the tax year, contact HMRC. If your
-        interest is over {gbp(SAVINGS_TAX_PAYMENT.selfAssessmentOver)}, you need to put it on a Self
-        Assessment tax return.
+        June and {SAVINGS_TAX_PAYMENT.lettersSentBy}, and collects the tax through your tax code. It
+        may also add an estimate of this year&apos;s interest to your code. If you have no tax code
+        it can change, it sends a Simple Assessment letter instead. If you have tax to pay and no
+        letter by {SAVINGS_TAX_PAYMENT.contactHmrcIfNoLetterBy} after the tax year, contact HMRC. If
+        your interest is over {gbp(SAVINGS_TAX_PAYMENT.selfAssessmentOver)}, you need to put it on a
+        Self Assessment tax return.
       </p>
 
       <h3>What this calculator assumes</h3>
@@ -146,7 +146,7 @@ export default function SavingsTaxGuide() {
       </p>
 
       <p>
-        Sources, checked on 30 October 2026: gov.uk&apos;s{' '}
+        Sources, checked on 1 December 2026: gov.uk&apos;s{' '}
         <Source href="https://www.gov.uk/apply-tax-free-interest-on-savings">
           Tax on savings interest
         </Source>

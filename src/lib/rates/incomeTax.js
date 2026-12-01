@@ -68,9 +68,11 @@ export const INCOME_TAX_RATES = {
       upperRate: 0.02,
       // Payroll works NI out on each pay day on its own, with these thresholds
       // for the pay period, not the yearly ones.
+      // The weekly lower earnings limit is also in Budget 2026's Annex A (linked
+      // under savingsTax), and is the same as PARENTAL_PAY.lowerEarningsLimit.
       // Source: https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027
       byPayPeriod: {
-        weekly: { primaryThreshold: 242, upperEarningsLimit: 967 },
+        weekly: { lowerEarningsLimit: 129, primaryThreshold: 242, upperEarningsLimit: 967 },
         monthly: { primaryThreshold: 1048, upperEarningsLimit: 4189 },
       },
     },
@@ -102,6 +104,13 @@ export const INCOME_TAX_RATES = {
       fullyRepaidAt: 80000, // above this, all of the Child Benefit is paid back
     },
 
+    // Child Benefit, a week. Used in the guides only.
+    // Source: https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances
+    childBenefit: {
+      eldestOrOnlyChild: 27.05,
+      otherChildren: 17.9, // for each other child
+    },
+
     // Used in the guides only. No calculator depends on these.
     // Sources: https://www.gov.uk/tax-free-childcare
     //          https://www.gov.uk/free-childcare-if-working/check-youre-eligible
@@ -122,10 +131,12 @@ export const INCOME_TAX_RATES = {
   },
 
   // Announced for 2027/28 (ANNOUNCED_TAX_YEARS in taxYear.js), so this holds
-  // only what Budget 2026 published: the UK main rates and bands, and tax on
-  // savings. The Scottish and Welsh rates, National Insurance and the rest are
-  // added when the year is, in April 2027. Only the savings interest tax
-  // calculator and the guides read it. Checked on 30 October 2026.
+  // only what Budget 2026 published: the UK main rates and bands, tax on
+  // savings, employee National Insurance and Child Benefit. The Scottish and
+  // Welsh rates, the monthly National Insurance thresholds and the rest are
+  // added when the year is, in April 2027. Only the savings interest tax and
+  // mileage allowance calculators and the guides read it. Checked against
+  // Annex A (updated 5 November 2026) on 1 December 2026.
   // Sources: https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances
   //          https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar (paragraph 1.1)
   //          https://www.gov.uk/government/publications/maintaining-income-tax-and-equivalent-national-insurance-contributions-thresholds-until-5-april-2031
@@ -153,6 +164,25 @@ export const INCOME_TAX_RATES = {
       startingRateForSavings: 5000,
       startingRateIncomeLimit: 17570,
       rates: { basic: 0.24, higher: 0.44, additional: 0.49 },
+    },
+    // Employee Class 1 National Insurance. Annex A gives the thresholds a
+    // week (the lower earnings limit rises from £129 to £133, the others stay
+    // the same) and the rates. The yearly primary threshold stays aligned with
+    // the Personal Allowance and the upper earnings limit with the higher rate
+    // threshold until 5 April 2031 (the freeze policy paper above). Annex A
+    // has no monthly thresholds, so there are none here yet.
+    nationalInsurance: {
+      primaryThreshold: 12570,
+      upperEarningsLimit: 50270,
+      mainRate: 0.08,
+      upperRate: 0.02,
+      byPayPeriod: {
+        weekly: { lowerEarningsLimit: 133, primaryThreshold: 242, upperEarningsLimit: 967 },
+      },
+    },
+    childBenefit: {
+      eldestOrOnlyChild: 28,
+      otherChildren: 18.55,
     },
   },
 }
@@ -184,16 +214,24 @@ export const CHILD_BENEFIT_CHARGE_OFFSET = {
 // How tax on savings interest is paid. Not a rate, so not kept by tax year.
 // Up to this much interest, HMRC usually collects the tax through a tax code,
 // or sends a Simple Assessment letter when it cannot. Over it, the interest
-// goes on a Self Assessment tax return. Checked on 30 October 2026.
+// goes on a Self Assessment tax return. gov.uk says the tax calculation is
+// usually sent between June and the end of November, and to contact HMRC if no
+// letter has come by the end of November (it said 31 March until at least
+// 12 November 2026). Checked on 1 December 2026.
 // Source: https://www.gov.uk/apply-tax-free-interest-on-savings/how-you-pay-tax-on-savings-interest
 export const SAVINGS_TAX_PAYMENT = {
   selfAssessmentOver: 10000,
-  contactHmrcIfNoLetterBy: '31 March', // of the tax year after the one the interest was earned in
+  lettersSentBy: 'the end of November', // of the tax year after the one the interest was earned in
+  contactHmrcIfNoLetterBy: 'the end of November', // the same
 }
 
-// The savings figures announced for the next tax year, for page copy.
-export const NEXT_YEAR_SAVINGS_TAX = forTaxYear(INCOME_TAX_RATES, NEXT_TAX_YEAR).savingsTax
+// The figures announced for the next tax year, for page copy.
+const next = forTaxYear(INCOME_TAX_RATES, NEXT_TAX_YEAR)
+export const NEXT_YEAR_SAVINGS_TAX = next.savingsTax
+export const NEXT_YEAR_NATIONAL_INSURANCE = next.nationalInsurance
+export const NEXT_YEAR_CHILD_BENEFIT = next.childBenefit
 export const CHILD_BENEFIT_CHARGE = current.childBenefitCharge
+export const CHILD_BENEFIT = current.childBenefit
 export const CHILDCARE = current.childcare
 export const TAX_CODE_TIMES = current.taxCodeTimes
 

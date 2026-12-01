@@ -15,6 +15,11 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Keep the sitemap itself out of search results. Search engines still read it
+# (robots.txt points to it); this only stops the file being listed as a page.
+/sitemap.xml
+  X-Robots-Tag: noindex
+
 # Keep the pages.dev addresses out of search results. The live site is the
 # custom domain.
 https://:project.pages.dev/*

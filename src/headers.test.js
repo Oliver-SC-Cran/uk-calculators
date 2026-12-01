@@ -9,15 +9,23 @@ const read = (file) => readFileSync(new URL(file, import.meta.url), 'utf8')
 const lines = read('../public/_headers').split(/\r?\n/)
 const isRule = (line) => line !== '' && !line.startsWith('#') && !line.startsWith(' ')
 
+/** The headers a rule sets, as [name, value] pairs, or undefined if there is no such rule. */
+function headersOf(rule) {
+  const start = lines.indexOf(rule)
+  if (start === -1) return undefined
+  const end = lines.findIndex((line, index) => index > start && isRule(line))
+  return lines
+    .slice(start + 1, end === -1 ? undefined : end)
+    .filter((line) => line.startsWith(' ') && line.includes(':'))
+    .map((line) => {
+      const [name, ...value] = line.trim().split(':')
+      return [name, value.join(':').trim()]
+    })
+}
+
 /** The value of a header from the rule that applies to every page. */
 function headerForEveryPage(name) {
-  const start = lines.indexOf('/*')
-  const end = lines.findIndex((line, index) => index > start && isRule(line))
-  const line = lines.slice(start + 1, end).find((each) => each.trim().startsWith(`${name}:`))
-  return line
-    ?.trim()
-    .slice(name.length + 1)
-    .trim()
+  return headersOf('/*').find(([header]) => header === name)?.[1]
 }
 
 test('headers: the file is inside the limits Cloudflare Pages sets [own working]', () => {
@@ -44,6 +52,28 @@ test('headers: the Content Security Policy only reports and has no inline script
   assert.equal(headerForEveryPage('Content-Security-Policy'), undefined)
   const scripts = policy.split(';').find((part) => part.trim().startsWith('script-src'))
   assert.doesNotMatch(scripts, /unsafe-inline|unsafe-eval/)
+})
+
+test('headers: only the sitemap and pages.dev addresses are marked noindex [own working]', () => {
+  // Search Console listed the sitemap as "crawled, not indexed". It is still
+  // served, and robots.txt still points to it, but it is kept out of results.
+  assert.deepEqual(headersOf('/sitemap.xml'), [['X-Robots-Tag', 'noindex']])
+  assert.match(
+    read('../public/robots.txt'),
+    /^Sitemap: https:\/\/ukmoneycalculators\.co\.uk\/sitemap\.xml$/m,
+  )
+  // No rule that matches the live pages may mark them noindex.
+  assert.equal(headerForEveryPage('X-Robots-Tag'), undefined)
+  const noindexRules = lines
+    .filter(isRule)
+    .filter((rule) =>
+      headersOf(rule).some(([name, value]) => name === 'X-Robots-Tag' && value === 'noindex'),
+    )
+  assert.deepEqual(noindexRules, [
+    '/sitemap.xml',
+    'https://:project.pages.dev/*',
+    'https://:version.:project.pages.dev/*',
+  ])
 })
 
 test('security.txt [own working] gives the contact email and a date it runs out', async () => {

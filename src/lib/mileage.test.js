@@ -333,8 +333,20 @@ test('mileage [own working] Scottish rates, with 2026/27 ones for 2027/28', () =
   assert.equal(now.taxRatesYear, '2026/27')
   assert.equal(next.taxRatesYear, '2026/27')
   assert.equal(mileage({ ...DEFAULTS }, '2027/28').taxRatesYear, '2027/28')
-  // There are no 2027/28 National Insurance rates in the tables yet.
-  assert.equal(next.niRatesYear, '2026/27')
+  // 2027/28 has its own National Insurance rates (Budget 2026, Annex A).
+  assert.equal(now.niRatesYear, '2026/27')
+  assert.equal(next.niRatesYear, '2027/28')
+})
+
+test('mileage [own working] National Insurance is the same in both years, as the thresholds and rates are', () => {
+  // £1 a mile on 12,000 miles in a car or van: 45p a mile over 55p is liable,
+  // £5,400, on top of pay in each National Insurance band.
+  for (const pay of [0, 12570, 30000, 50270, 80000]) {
+    const input = { ...DEFAULTS, miles: 12000, employerRate: 1, pay }
+    const [now, next] = BOTH_YEARS.map((year) => mileage(input, year))
+    assert.equal(now.niLiable, 5400)
+    close(next.nationalInsurance, now.nationalInsurance, `NI on £${pay}`)
+  }
 })
 
 test('mileage [own working] blank, negative and very high figures', () => {
