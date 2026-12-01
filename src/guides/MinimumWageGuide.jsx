@@ -1,16 +1,28 @@
 import { checkMinimumWage } from '../lib/minimumWage'
-import { MINIMUM_WAGE, MINIMUM_WAGE_FROM_APRIL_2027 } from '../lib/rates/minimumWage'
+import {
+  FULL_TIME_HOURS,
+  MINIMUM_WAGE,
+  MINIMUM_WAGE_FROM_APRIL_2027,
+} from '../lib/rates/minimumWage'
 import { formatGBP as gbp, formatGBPPence as gbpPence } from '../lib/format'
 import CalculatorGuide from '../components/CalculatorGuide'
 
 // Change this by hand whenever the wording or the figures in this guide change.
-const LAST_UPDATED = '2026-10-29'
+const LAST_UPDATED = '2026-12-01'
 
 export default function MinimumWageGuide() {
   const { effectiveFrom, nationalLivingWage, age18to20, under18, apprentice, minAge } = MINIMUM_WAGE
   const { accommodationOffsetDaily } = MINIMUM_WAGE
   const year = effectiveFrom.slice(-4)
   const next = MINIMUM_WAGE_FROM_APRIL_2027
+
+  // A full-time week at the National Living Wage, now and from April 2027.
+  const fullTime = checkMinimumWage({
+    age: 21,
+    hourlyRate: nationalLivingWage,
+    isApprentice: false,
+  })
+  const nextFullTimeYear = next.nationalLivingWage * FULL_TIME_HOURS * 52
 
   // Example 1: paid below the rate.
   const ex1 = checkMinimumWage({ age: 22, hourlyRate: 11.5, isApprentice: false })
@@ -57,7 +69,7 @@ export default function MinimumWageGuide() {
 
       <h3>Rates from {next.effectiveFrom}</h3>
       <p>
-        The government announced these rates on {next.announced}. The checker uses the rates from{' '}
+        The government announced these rates on {next.announced}. The calculator uses the rates from{' '}
         {effectiveFrom} until they start.
       </p>
       <ul>
@@ -145,6 +157,29 @@ export default function MinimumWageGuide() {
         If HMRC finds you were underpaid, it sends your employer a notice to pay the arrears, plus a
         fine. If the employer still refuses, HMRC can take them to court on your behalf. You can
         also go to an employment tribunal yourself.
+      </p>
+
+      <h3>How much is the National Living Wage a year for a full-time job?</h3>
+      <p>
+        At {gbpPence(nationalLivingWage)} an hour for {FULL_TIME_HOURS} hours a week, it is{' '}
+        {gbpPence(fullTime.weeklyAtMinimum)} a week, or {gbpPence(fullTime.annualAtMinimum)} over 52
+        weeks, before tax. From {next.effectiveFrom}, at {gbpPence(next.nationalLivingWage)} an
+        hour, the same hours come to {gbpPence(nextFullTimeYear)} a year. The calculator works it
+        out for your own age.
+      </p>
+
+      <h3>Do part-time, agency and casual workers get the minimum wage?</h3>
+      <p>
+        Yes. gov.uk lists part-time workers, agency workers, casual workers (such as someone hired
+        for one day), trainees and workers on probation among those entitled to it. See{' '}
+        <a
+          href="https://www.gov.uk/national-minimum-wage/who-gets-the-minimum-wage"
+          target="_blank"
+          rel="noreferrer"
+        >
+          who gets the minimum wage
+        </a>{' '}
+        on gov.uk.
       </p>
 
       <h3>I am paid a salary. Does the minimum wage still apply?</h3>

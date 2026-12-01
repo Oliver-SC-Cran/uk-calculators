@@ -65,8 +65,10 @@ export default function FirstTimeBuyerIsa() {
       calculators={['/lifetime-isa-calculator', '/isa-calculator', '/stamp-duty-calculator']}
       intro={
         <>
-          From {ftb.from}, a new First Time Buyer ISA replaces the Lifetime ISA for new savers. This
-          guide compares the two, as the rules stood on {reform.checkedOn}.
+          From {ftb.from}, a new First Time Buyer ISA replaces the Lifetime ISA for new savers. The
+          main differences: it has no upper age limit, no withdrawal charge, and a{' '}
+          {percent(ftb.bonusRate)} bonus on the final balance, up to {gbp(ftb.bonusCap)}, instead of
+          on each payment. This guide compares the two, as the rules stood on {reform.checkedOn}.
         </>
       }
     >
@@ -316,6 +318,11 @@ export default function FirstTimeBuyerIsa() {
       <p>No. It carries on under the current rules, and you can keep paying in.</p>
       <h3>Can I move my Lifetime ISA into a First Time Buyer ISA?</h3>
       <p>No, but you can use both towards the same home.</p>
+      <h3>Is there an age limit for the First Time Buyer ISA?</h3>
+      <p>
+        You must be {ftb.minAge} or over to open one, with no upper age limit. A Lifetime ISA must
+        be opened before {lisaMaxOpenAge}.
+      </p>
 
       <h2>Where this comes from</h2>
       <p>All checked on {reform.checkedOn}:</p>

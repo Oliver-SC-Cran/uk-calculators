@@ -258,7 +258,7 @@ export default function MileageAllowanceCalculator() {
   return (
     <CalculatorLayout
       title="Mileage allowance calculator"
-      lede={`Tax relief on business miles in your own vehicle in ${TAX_YEAR}, and from ${NEXT_TAX_YEAR_START}, when the car and van rate above ${firstMilesText} miles rises to ${formatPence(nextCarRates.laterMilesRate)}.`}
+      lede={`Work out the tax relief on business miles in your own vehicle at HMRC's approved mileage rates for ${TAX_YEAR}, and from ${NEXT_TAX_YEAR_START}, when the car and van rate above ${firstMilesText} miles rises to ${formatPence(nextCarRates.laterMilesRate)}.`}
       updated={LAST_UPDATED}
       inputs={
         <>
@@ -429,7 +429,7 @@ export default function MileageAllowanceCalculator() {
       working={problem ? null : bothYears(now, next)}
       guide={<MileageAllowanceGuide />}
       guides={['/guides/budget-2026']}
-      related={['/self-employed-tax-calculator', '/salary-calculator']}
+      related={['/self-employed-tax-calculator', '/salary-calculator', '/pay-rise-calculator']}
     />
   )
 }

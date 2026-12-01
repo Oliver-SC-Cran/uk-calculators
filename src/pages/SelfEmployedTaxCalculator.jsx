@@ -24,7 +24,7 @@ import { calculateSelfEmployedTax } from '../lib/selfEmployed'
 import { incomeTaxLabel } from '../lib/incomeTax'
 
 // Change this by hand whenever the calculator's figures or rules change.
-const LAST_UPDATED = '2026-10-29'
+const LAST_UPDATED = '2026-12-01'
 
 export default function SelfEmployedTaxCalculator() {
   const state = useCalculatorState(
@@ -342,7 +342,12 @@ export default function SelfEmployedTaxCalculator() {
       working={problem ? null : result.working}
       guide={<SelfEmployedTaxGuide />}
       guides={['/guides/budget-2026', '/guides/100k-tax-trap']}
-      related={['/salary-calculator', '/pay-rise-calculator', '/student-loan-calculator']}
+      related={[
+        '/salary-calculator',
+        '/pay-rise-calculator',
+        '/student-loan-calculator',
+        '/mileage-allowance-calculator',
+      ]}
     />
   )
 }

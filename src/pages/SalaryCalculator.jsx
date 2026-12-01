@@ -421,6 +421,7 @@ export default function SalaryCalculator() {
         '/pension-calculator',
         '/self-employed-tax-calculator',
         '/student-loan-calculator',
+        '/mileage-allowance-calculator',
       ]}
     />
   )

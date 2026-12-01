@@ -17,7 +17,7 @@ import { formatGBPPence } from '../lib/format'
 import { MONEY, WHOLE_YEARS } from '../lib/validation'
 
 // Change this by hand whenever the calculator's figures or rules change.
-const LAST_UPDATED = '2026-10-29'
+const LAST_UPDATED = '2026-12-01'
 
 export default function MinimumWageCalculator() {
   const state = useCalculatorState(
@@ -62,8 +62,8 @@ export default function MinimumWageCalculator() {
 
   return (
     <CalculatorLayout
-      title="Minimum wage checker"
-      lede={`Check your hourly pay against the National Living Wage and National Minimum Wage rates from ${MINIMUM_WAGE.effectiveFrom}.`}
+      title="Minimum wage calculator"
+      lede={`Check whether you are paid the legal minimum: compare your hourly pay with the National Living Wage (${formatGBPPence(MINIMUM_WAGE.nationalLivingWage)} an hour) and the National Minimum Wage rates from ${MINIMUM_WAGE.effectiveFrom}.`}
       updated={LAST_UPDATED}
       inputs={
         <>

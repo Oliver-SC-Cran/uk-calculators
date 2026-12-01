@@ -5,7 +5,7 @@ import { calculateMortgageOverpayment, overpaymentToBeMortgageFree } from '../li
 import CalculatorGuide from '../components/CalculatorGuide'
 
 // Change this by hand whenever the wording or the figures in this guide change.
-const LAST_UPDATED = '2026-11-02'
+const LAST_UPDATED = '2026-12-01'
 
 const FCA_EARLY_REPAYMENT_RULES = 'https://handbook.fca.org.uk/handbook/mcob12/mcob12s3'
 
@@ -78,10 +78,10 @@ export default function MortgageOverpaymentGuide() {
   return (
     <CalculatorGuide heading={<>How mortgage overpayments work</>} updated={LAST_UPDATED}>
       <p>
-        Overpaying is one way to pay off your mortgage early. It means paying more than your
-        required monthly payment, either a set amount each month or a one-off lump sum. The extra
-        comes straight off what you owe, so less interest is charged from then on and the mortgage
-        is paid off sooner.
+        Overpaying, also called making extra repayments or extra payments, is one way to pay off
+        your mortgage early. It means paying more than your required monthly payment, either a set
+        amount each month or a one-off lump sum. The extra comes straight off what you owe, so less
+        interest is charged from then on and the mortgage is paid off sooner.
       </p>
 
       <h3>Reducing your term or your monthly payment</h3>

@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom'
 import { calculateISAAllowance } from '../lib/isa'
-import { CASH_ISA_CUT_SCRAPPED, ISA } from '../lib/rates/isa'
+import { CASH_ISA_CUT_SCRAPPED, ISA, LIFETIME_ISA_REFORM } from '../lib/rates/isa'
 import { NEXT_TAX_YEAR_START, TAX_YEAR, TAX_YEAR_END, TAX_YEAR_START } from '../lib/rates/taxYear'
 import { formatGBP as gbp, percent } from '../lib/format'
 import CalculatorGuide from '../components/CalculatorGuide'
 import Source from '../components/Source'
 
 // Change this by hand whenever the wording or the figures in this guide change.
-const LAST_UPDATED = '2026-11-02'
+const LAST_UPDATED = '2026-12-01'
 
 export default function ISAGuide() {
   const { overallAllowance, minAge, lisaLimit, lisaBonusRate } = ISA
@@ -143,6 +143,39 @@ export default function ISAGuide() {
       <p>
         Yes. You can hold and pay into several, as long as the total paid in during the tax year
         stays within {gbp(overallAllowance)}.
+      </p>
+
+      <h3>Can I pay into two cash ISAs in the same tax year?</h3>
+      <p>
+        Yes. gov.uk&apos;s example is {gbp(10000)} in one cash ISA, {gbp(3000)} in another cash ISA
+        and {gbp(7000)} in a stocks and shares ISA in one tax year, which uses the whole{' '}
+        {gbp(overallAllowance)}. The Lifetime ISA is the only kind you can pay into just one of in a
+        tax year. See{' '}
+        <Source href="https://www.gov.uk/individual-savings-accounts/how-isas-work">
+          how ISAs work
+        </Source>{' '}
+        on gov.uk.
+      </p>
+
+      <h3>Does this ISA calculator show how my savings could grow?</h3>
+      <p>
+        No. It works out how much of your allowance is left and the Lifetime ISA bonus. The{' '}
+        <Link to="/compound-interest-calculator">compound interest calculator</Link> shows what
+        savings or investments could grow to, and the{' '}
+        <Link to="/lifetime-isa-calculator">Lifetime ISA calculator</Link> projects a Lifetime ISA
+        with the bonus and growth.
+      </p>
+
+      <h3>
+        What happens to the Lifetime ISA in {LIFETIME_ISA_REFORM.firstTimeBuyerIsa.from.slice(-4)}?
+      </h3>
+      <p>
+        From {LIFETIME_ISA_REFORM.firstTimeBuyerIsa.from}, new savers open a First Time Buyer ISA
+        instead. A Lifetime ISA opened before then carries on under the current rules. The guide{' '}
+        <Link to="/guides/first-time-buyer-isa-vs-lifetime-isa">
+          First Time Buyer ISA vs Lifetime ISA
+        </Link>{' '}
+        sets the two side by side.
       </p>
 
       <h3>Is the Lifetime ISA limit on top of the {gbp(overallAllowance)}?</h3>

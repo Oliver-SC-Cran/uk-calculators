@@ -5,6 +5,7 @@ import { formatGBP as gbp, formatGBPPence as pence, formatPence, percent } from 
 import { BUDGET_2026 } from '../../lib/rates/budget'
 import {
   CHILD_BENEFIT,
+  CHILD_BENEFIT_CHARGE,
   CHILD_BENEFIT_CHARGE_OFFSET,
   INCOME_TAX,
   INCOME_TAX_FREEZE,
@@ -63,12 +64,17 @@ export default function Budget2026() {
         '/isa-calculator',
         '/self-employed-tax-calculator',
         '/mileage-allowance-calculator',
+        '/minimum-wage-calculator',
+        '/child-benefit-calculator',
       ]}
       intro={
         <>
-          Budget 2026 was delivered on {BUDGET_2026.date}. This guide lists what it changes for
-          savings, work, pensions and Child Benefit, when each change starts, and which changes were
-          announced at earlier Budgets.
+          Budget 2026 was delivered on {BUDGET_2026.date}. In summary, it raises the tax on savings
+          interest from {NEXT_TAX_YEAR_START}, keeps the cash ISA limit at {gbp(overallAllowance)},
+          raises the minimum wage, the trading allowance and the mileage rate above{' '}
+          {mileageNow.firstMiles.toLocaleString('en-GB')} miles, and sets the {NEXT_TAX_YEAR} Child
+          Benefit rates. This guide lists each change, when it starts, and which were announced at
+          earlier Budgets.
         </>
       }
     >
@@ -296,7 +302,9 @@ export default function Budget2026() {
         <Source href="https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances">
           rates and allowances
         </Source>
-        , as updated on {BUDGET_2026.ratesUpdated}.
+        , as updated on {BUDGET_2026.ratesUpdated}. The{' '}
+        <Link to="/child-benefit-calculator">Child Benefit calculator</Link> works out your Child
+        Benefit for {TAX_YEAR} or {NEXT_TAX_YEAR}, and any High Income Child Benefit Charge.
       </p>
 
       <h3>Child Benefit charge</h3>
@@ -330,6 +338,17 @@ export default function Budget2026() {
       </p>
       <h3>When do the new minimum wage rates start?</h3>
       <p>On {wageNext.effectiveFrom}.</p>
+      <h3>Does Budget 2026 change the High Income Child Benefit Charge?</h3>
+      <p>
+        Not the threshold. The charge still starts when adjusted net income is over{' '}
+        {gbp(CHILD_BENEFIT_CHARGE.threshold)}, takes 1% of the Child Benefit for every{' '}
+        {gbp(CHILD_BENEFIT_CHARGE.taperStep)} above that, and takes all of it from{' '}
+        {gbp(CHILD_BENEFIT_CHARGE.fullyRepaidAt)}. What changes, once{' '}
+        {CHILD_BENEFIT_CHARGE_OFFSET.law} becomes law, is that HMRC sets an overpayment of Child
+        Benefit against the charge. The{' '}
+        <Link to="/child-benefit-calculator">Child Benefit calculator</Link> works out the charge
+        for you or your partner.
+      </p>
 
       <h2>Where this comes from</h2>
       <p>

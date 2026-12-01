@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { INCOME_TAX, SCOTTISH_INCOME_TAX } from '../lib/rates/incomeTax'
 import { SELF_EMPLOYED, TRADING_ALLOWANCE_RISE } from '../lib/rates/selfEmployed'
 import { STUDENT_LOAN } from '../lib/rates/studentLoans'
@@ -7,7 +8,7 @@ import { calculateSelfEmployedTax } from '../lib/selfEmployed'
 import CalculatorGuide from '../components/CalculatorGuide'
 
 // Change this by hand whenever the wording or the figures in this guide change.
-const LAST_UPDATED = '2026-10-29'
+const LAST_UPDATED = '2026-12-01'
 
 export default function SelfEmployedTaxGuide() {
   const { personalAllowance, basicRateLimit, higherRateLimit } = INCOME_TAX
@@ -138,7 +139,9 @@ export default function SelfEmployedTaxGuide() {
         Costs you have only because of the business. That includes office costs such as phone bills,
         travel for work, stock, insurance and bank charges, the running costs of business premises,
         advertising, and training related to your business. Money you take out for yourself does not
-        count.
+        count. For business miles in your own vehicle you can use flat rates per mile instead of the
+        actual costs, and the guide under the{' '}
+        <Link to="/mileage-allowance-calculator">mileage allowance calculator</Link> explains them.
       </p>
 
       <h3>Do I need to use Making Tax Digital for Income Tax?</h3>

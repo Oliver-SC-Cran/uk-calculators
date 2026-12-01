@@ -77,7 +77,7 @@ export const routes = [
     name: 'Mileage allowance calculator',
     sharedLinks: true,
     title: `Mileage allowance calculator ${TAX_YEAR}: tax relief on your miles`,
-    description: `Work out the tax relief on business miles in your own car, van, motorcycle or bike for ${TAX_YEAR} and ${NEXT_TAX_YEAR}, when the rate above ${nextCarMileage.firstMiles.toLocaleString('en-GB')} miles rises to ${Math.round(nextCarMileage.laterMilesRate * 100)}p.`,
+    description: `Work out tax relief on business miles in your own vehicle at HMRC's ${Math.round(nextCarMileage.firstMilesRate * 100)}p a mile rate for ${TAX_YEAR}, and for ${NEXT_TAX_YEAR}, when the rate above ${nextCarMileage.firstMiles.toLocaleString('en-GB')} miles rises to ${Math.round(nextCarMileage.laterMilesRate * 100)}p.`,
   },
   {
     path: '/redundancy-calculator',
@@ -104,8 +104,8 @@ export const routes = [
     path: '/isa-calculator',
     name: 'ISA and Lifetime ISA allowance calculator',
     sharedLinks: true,
-    title: `ISA allowance calculator ${TAX_YEAR}: ${pounds(ISA.overallAllowance)} limit and LISA bonus`,
-    description: `Check how much of your ${pounds(ISA.overallAllowance)} ISA allowance is left for ${TAX_YEAR} across Cash, Stocks and Shares and Lifetime ISAs, and see your ${ISA.lisaBonusRate * 100}% Lifetime ISA bonus.`,
+    title: `ISA calculator ${TAX_YEAR}: ${pounds(ISA.overallAllowance)} allowance and Lifetime ISA bonus`,
+    description: `ISA calculator for ${TAX_YEAR}: check how much of your ${pounds(ISA.overallAllowance)} ISA allowance is left across cash, stocks and shares and Lifetime ISAs, and your ${ISA.lisaBonusRate * 100}% Lifetime ISA bonus.`,
   },
   {
     path: '/lifetime-isa-calculator',
@@ -149,7 +149,7 @@ export const routes = [
     sharedLinks: true,
     title: 'Mortgage overpayment calculator: pay off your mortgage early',
     description:
-      'See how fast monthly or lump sum overpayments or offset savings could clear your mortgage, the interest saved, and what to overpay to be mortgage-free by a set year.',
+      'See how fast extra repayments, monthly or as a lump sum, or offset savings could clear your mortgage, the interest saved, and what to overpay to be mortgage-free.',
   },
   {
     path: '/stamp-duty-calculator',
@@ -160,9 +160,9 @@ export const routes = [
   },
   {
     path: '/minimum-wage-calculator',
-    name: 'Minimum wage checker',
+    name: 'Minimum wage calculator',
     sharedLinks: true,
-    title: `Minimum wage checker ${MINIMUM_WAGE.effectiveFrom.slice(-4)}: are you paid the legal minimum?`,
+    title: `Minimum wage calculator ${MINIMUM_WAGE.effectiveFrom.slice(-4)}: are you paid the legal minimum?`,
     description: `Check your hourly pay against the National Living Wage (£${MINIMUM_WAGE.nationalLivingWage.toFixed(2)}) and National Minimum Wage rates from ${MINIMUM_WAGE.effectiveFrom}, by age and for apprentices.`,
   },
   {
@@ -215,7 +215,7 @@ export const routes = [
     path: '/guides/budget-2026',
     guide: 'Budget 2026: what it means for your money',
     summary: `What Budget 2026 on ${BUDGET_2026.date} changes for savings, ISAs, work, pensions and Child Benefit, and when each change starts.`,
-    title: 'Budget 2026: what it means for your money',
+    title: 'Budget 2026 summary: what it means for your money',
     description: `What Budget 2026 changes and when: savings tax rising to ${savingsRates}, the cash ISA limit kept at ${pounds(ISA.overallAllowance)}, a ${pounds(TRADING_ALLOWANCE_RISE.tradingAllowance)} trading allowance and more.`,
   },
   {

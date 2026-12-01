@@ -20,7 +20,7 @@ import {
 import TableScroll from '../components/TableScroll'
 
 // Change this by hand whenever the wording or the figures in this guide change.
-const LAST_UPDATED = '2026-10-30'
+const LAST_UPDATED = '2026-12-01'
 
 // gov.uk's worked examples, and the calculator's starting figures.
 const EXAMPLE = { miles: 12000, employerRate: CAR_OR_VAN_RATE_BEFORE_APRIL_2026, pay: 35000 }
@@ -45,6 +45,12 @@ export default function MileageAllowanceGuide() {
   const passengerPaid = passengerMiles * PASSENGER_EXAMPLE.rate
   const passengerTaxFree = passengerMiles * now.passenger.rate
   const selfEmployed = approvedAmount(SELF_EMPLOYED_EXAMPLE, car)
+  // The first 10,000 miles in a car with nothing paid by the employer.
+  const unpaid = calculateMileageAllowance({
+    miles: car.firstMiles,
+    employerRate: 0,
+    pay: EXAMPLE.pay,
+  })
   const lastDayToClaim = TAX_YEAR_END.replace(
     /\d{4}$/,
     (year) => Number(year) + MILEAGE_CLAIMS.yearsAfterTaxYear,
@@ -230,6 +236,35 @@ export default function MileageAllowanceGuide() {
         or the taxable amount, so it allows for the tax bands, the Personal Allowance taper over{' '}
         {gbp(INCOME_TAX.taperStart)} and Scottish rates. It leaves out pension contributions, Gift
         Aid and other reliefs, which can change the figures.
+      </p>
+
+      <h2>Common questions</h2>
+
+      <h3>Do electric cars get the same mileage rate?</h3>
+      <p>
+        Yes. HMRC&apos;s Employment Income Manual counts electric and hybrid cars and vans as cars
+        and vans, so in {TAX_YEAR} they get {p(car.firstMilesRate)} a mile for the first {first}{' '}
+        business miles and {p(car.laterMilesRate)} after that, like any other car. See{' '}
+        <Source href="https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim31240">
+          EIM31240
+        </Source>
+        , checked on 1 December 2026.
+      </p>
+
+      <h3>How much tax back do I get if my employer pays nothing for my miles?</h3>
+      <p>
+        You can claim the whole approved amount. For {first} business miles in a car that is{' '}
+        {money(unpaid.relief)}. On pay of {gbp(EXAMPLE.pay)}, taxed at the basic rate, it saves{' '}
+        {money(unpaid.taxSaved)} in tax. At the higher rate it saves more. The notes for form P87
+        ask for a letter from your employer saying they paid nothing.
+      </p>
+
+      <h3>Is the {p(car.firstMilesRate)} mileage rate permanent?</h3>
+      <p>
+        Yes. Budget 2026 made it permanent for the first {first} miles. From {NEXT_TAX_YEAR_START},
+        the rate above {first} miles goes up from {p(car.laterMilesRate)} to{' '}
+        {p(next.carOrVan.laterMilesRate)}, which regulations still have to set. On 1 December 2026
+        HMRC&apos;s manual did not list the {p(next.carOrVan.laterMilesRate)} rate yet.
       </p>
 
       <p>

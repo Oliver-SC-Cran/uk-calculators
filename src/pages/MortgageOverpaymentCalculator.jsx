@@ -25,7 +25,7 @@ import { MONEY, PERCENTAGE } from '../lib/validation'
 import TableScroll from '../components/TableScroll'
 
 // Change this by hand whenever the calculator's figures or rules change.
-const LAST_UPDATED = '2026-11-02'
+const LAST_UPDATED = '2026-12-01'
 
 // What the calculator can work out, picked at the top of the inputs.
 const MODES = [
@@ -391,7 +391,7 @@ export default function MortgageOverpaymentCalculator() {
   return (
     <CalculatorLayout
       title="Mortgage overpayment and early repayment calculator"
-      lede="See when you could pay off your mortgage early, and how much interest you could save, by overpaying each month, paying a lump sum or offsetting savings. Or work out what to overpay to cut your term and be mortgage-free by a set date. It works from the figures you enter."
+      lede="See when you could pay off your mortgage early, and how much interest you could save, with extra repayments each month, a lump sum or offset savings. Or work out what to overpay to cut your term and be mortgage-free by a set date. It works from the figures you enter."
       updated={LAST_UPDATED}
       checked={false}
       inputs={

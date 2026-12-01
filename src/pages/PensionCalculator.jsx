@@ -725,7 +725,12 @@ export default function PensionCalculator() {
       working={problem ? null : result.working}
       guide={<PensionGuide />}
       guides={['/guides/100k-tax-trap', '/guides/how-to-read-your-payslip', '/guides/budget-2026']}
-      related={['/compound-interest-calculator', '/salary-calculator', '/pay-rise-calculator']}
+      related={[
+        '/compound-interest-calculator',
+        '/salary-calculator',
+        '/pay-rise-calculator',
+        '/minimum-wage-calculator',
+      ]}
     />
   )
 }

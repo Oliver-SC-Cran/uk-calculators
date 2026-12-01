@@ -13,7 +13,7 @@ import { formatGBP, percent } from '../lib/format'
 import { MONEY, WHOLE_YEARS } from '../lib/validation'
 
 // Change this by hand whenever the calculator's figures or rules change.
-const LAST_UPDATED = '2026-11-02'
+const LAST_UPDATED = '2026-12-01'
 
 export default function ISACalculator() {
   const state = useCalculatorState(
@@ -102,8 +102,8 @@ export default function ISACalculator() {
 
   return (
     <CalculatorLayout
-      title="ISA and Lifetime ISA allowance calculator"
-      lede={`How much of your ${formatGBP(ISA.overallAllowance)} ISA allowance is left for ${TAX_YEAR}, and the government bonus on a Lifetime ISA.`}
+      title="ISA calculator: allowance and Lifetime ISA bonus"
+      lede={`Work out how much of your ${formatGBP(ISA.overallAllowance)} ISA allowance is left for ${TAX_YEAR} across cash, stocks and shares and Lifetime ISAs, and the government bonus on a Lifetime ISA.`}
       updated={LAST_UPDATED}
       inputs={
         <>

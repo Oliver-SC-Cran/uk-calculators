@@ -500,7 +500,12 @@ export default function HelpToBuyIsaCalculator() {
       working={shows ? result.working : null}
       guide={<HelpToBuyIsaGuide />}
       guides={['/guides/first-time-buyer-isa-vs-lifetime-isa']}
-      related={['/lifetime-isa-calculator', '/isa-calculator', '/stamp-duty-calculator']}
+      related={[
+        '/lifetime-isa-calculator',
+        '/isa-calculator',
+        '/stamp-duty-calculator',
+        '/mortgage-overpayment-calculator',
+      ]}
     />
   )
 }

@@ -80,9 +80,10 @@ export default function HowWeCheck() {
       <h2>Checked against official examples</h2>
       <p>
         gov.uk and HMRC publish worked examples for many rules, such as how much student loan comes
-        off a monthly payslip, or how mileage relief is worked out. Those examples are built into
-        the site&apos;s tests: the calculator is given the same figures and has to reach the same
-        answer.
+        off a monthly payslip, or how{' '}
+        <Link to="/mileage-allowance-calculator">mileage allowance relief</Link> is worked out.
+        Those examples are built into the site&apos;s tests: the calculator is given the same
+        figures and has to reach the same answer.
       </p>
       <p>
         Where gov.uk or HMRC has a calculator of its own, the same figures go into both. The{' '}
